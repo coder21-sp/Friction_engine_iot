@@ -400,32 +400,41 @@ export function IoTSecurityDashboard({ view = "overview", canResetEvents = false
                 </section>
 
 
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
                   <HfsTrend events={data.events} />
-                  <section className="min-w-0 rounded-sm border p-4" aria-labelledby="recent-iot-events">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <section className="min-w-0 overflow-hidden rounded-sm border bg-white" aria-labelledby="recent-iot-events">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-3">
                       <h2 id="recent-iot-events" className="font-semibold">Recent IoT events</h2>
-                      <Link href="/iot-security/live" className="text-sm font-medium text-primary hover:underline">
-                        View live monitoring
+                      <Link href="/iot-security/live" className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-sm font-medium text-primary hover:bg-secondary">
+                        View live monitoring <ChevronRight size={15} aria-hidden="true" />
                       </Link>
                     </div>
                     {data.events.length ? (
-                      <ul className="mt-2 divide-y">
-                        {[...data.events].sort((first, second) => Date.parse(second.timestamp) - Date.parse(first.timestamp))
-                          .slice(0, 3).map((event) => (
-                            <li key={event.event_id} className="flex items-start justify-between gap-3 py-2.5 text-sm">
-                              <div className="min-w-0">
-                                <p className="break-words font-medium">{event.event_type.replaceAll("_", " ")}</p>
-                                <time dateTime={event.timestamp} className="text-xs text-muted-foreground">{formatTime(event.timestamp)}</time>
-                              </div>
-                              <div className="shrink-0 text-right">
-                                <SeverityBadge severity={event.severity} />
-                                <p className="mt-1 text-xs tabular-nums text-muted-foreground">HFS {event.human_friction_score}/100</p>
-                              </div>
-                            </li>
-                          ))}
-                      </ul>
-                    ) : <p className="mt-3 text-sm text-muted-foreground">No IoT events have been recorded yet.</p>}
+                      <table className="w-full table-fixed text-left text-sm">
+                        <thead className="border-b bg-[#F1F3F6] text-xs text-muted-foreground">
+                          <tr>
+                            <th scope="col" className="px-3 py-2 font-semibold sm:px-4">Event</th>
+                            <th scope="col" className="w-24 px-2 py-2 font-semibold">Severity</th>
+                            <th scope="col" className="w-12 px-2 py-2 text-right font-semibold sm:w-16 sm:pr-4">
+                              <abbr title="Human Friction Score (out of 100)" className="no-underline">HFS</abbr>
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y">
+                          {[...data.events].sort((first, second) => Date.parse(second.timestamp) - Date.parse(first.timestamp))
+                            .slice(0, 3).map((event) => (
+                              <tr key={event.event_id} className="hover:bg-[#F6F9FC]">
+                                <td className="px-3 py-2.5 sm:px-4">
+                                  <p className="break-words font-medium">{event.event_type.replaceAll("_", " ")}</p>
+                                  <time dateTime={event.timestamp} className="text-xs text-muted-foreground">{formatTime(event.timestamp)}</time>
+                                </td>
+                                <td className="px-2 py-2.5"><SeverityBadge severity={event.severity} /></td>
+                                <td className="px-2 py-2.5 text-right font-medium tabular-nums sm:pr-4">{event.human_friction_score}</td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    ) : <p className="p-4 text-sm text-muted-foreground">No IoT events have been recorded yet.</p>}
                   </section>
                 </div>
                 <p className="text-sm text-muted-foreground">{data.disclaimer}</p>
