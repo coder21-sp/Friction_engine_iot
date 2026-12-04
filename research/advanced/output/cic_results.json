@@ -1,0 +1,935 @@
+{
+  "sources": {
+    "train": "9d88e638955b533cd10b686a62b3670baabb521a5bdc65761817820d90bb15b9",
+    "test": "64f48e7bc43f149da2beac8aa42b3a862801f2aa501e3c16217e3f730534a512"
+  },
+  "raw_train": 122880,
+  "raw_test": 122880,
+  "train_labels": {
+    "1": 119883,
+    "0": 2997
+  },
+  "test_labels": {
+    "1": 120049,
+    "0": 2831
+  },
+  "runs": {
+    "all_46": {
+      "features": [
+        "flow_duration",
+        "Header_Length",
+        "Protocol Type",
+        "Duration",
+        "Rate",
+        "Srate",
+        "Drate",
+        "fin_flag_number",
+        "syn_flag_number",
+        "rst_flag_number",
+        "psh_flag_number",
+        "ack_flag_number",
+        "ece_flag_number",
+        "cwr_flag_number",
+        "ack_count",
+        "syn_count",
+        "fin_count",
+        "urg_count",
+        "rst_count",
+        "HTTP",
+        "HTTPS",
+        "DNS",
+        "Telnet",
+        "SMTP",
+        "SSH",
+        "IRC",
+        "TCP",
+        "UDP",
+        "DHCP",
+        "ARP",
+        "ICMP",
+        "IPv",
+        "LLC",
+        "Tot sum",
+        "Min",
+        "Max",
+        "AVG",
+        "Std",
+        "Tot size",
+        "IAT",
+        "Number",
+        "Magnitue",
+        "Radius",
+        "Covariance",
+        "Variance",
+        "Weight"
+      ],
+      "fit_count": 75000,
+      "novel_count": 117882,
+      "overlap_count": 4998,
+      "models": {
+        "majority": {
+          "all": {
+            "n": 122880,
+            "tn": 0,
+            "fp": 2831,
+            "fn": 0,
+            "tp": 120049,
+            "accuracy": 0.9769612630208333,
+            "balanced_accuracy": 0.5,
+            "f1": 0.9883463892742324,
+            "precision": 0.9769612630208333,
+            "recall": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "auc": 0.5,
+            "ap": 0.9769612630208333,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 0
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 37
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89592
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21188
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6887
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 962
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 1328
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 55
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 117882,
+            "tn": 0,
+            "fp": 2831,
+            "fn": 0,
+            "tp": 115051,
+            "accuracy": 0.9759844590353065,
+            "balanced_accuracy": 0.5,
+            "f1": 0.9878462905642394,
+            "precision": 0.9759844590353065,
+            "recall": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "auc": 0.5,
+            "ap": 0.9759844590353065,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 0
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 37
+              },
+              "DDoS": {
+                "n": 84872,
+                "correct": 84872
+              },
+              "DoS": {
+                "n": 20990,
+                "correct": 20990
+              },
+              "Mirai": {
+                "n": 6807,
+                "correct": 6807
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 962
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 1328
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 55
+              }
+            }
+          }
+        },
+        "logistic": {
+          "all": {
+            "n": 122880,
+            "tn": 2803,
+            "fp": 28,
+            "fn": 2344,
+            "tp": 117705,
+            "accuracy": 0.9806966145833333,
+            "balanced_accuracy": 0.9852920707324857,
+            "f1": 0.9900244762008898,
+            "precision": 0.9997621737320888,
+            "recall": 0.9804746395221952,
+            "fpr": 0.009890498057223597,
+            "fnr": 0.019525360477804895,
+            "auc": 0.9945447449297307,
+            "ap": 0.9998594584412088,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2803
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 7
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89137
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21002
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6836
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 356
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 358
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 9
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 117882,
+            "tn": 2803,
+            "fp": 28,
+            "fn": 2344,
+            "tp": 112707,
+            "accuracy": 0.9798781832680138,
+            "balanced_accuracy": 0.9848679642420246,
+            "f1": 0.9895867173575198,
+            "precision": 0.9997516299285936,
+            "recall": 0.979626426541273,
+            "fpr": 0.009890498057223597,
+            "fnr": 0.020373573458727,
+            "auc": 0.9943204521947743,
+            "ap": 0.9998474559607141,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2803
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 7
+              },
+              "DDoS": {
+                "n": 84872,
+                "correct": 84417
+              },
+              "DoS": {
+                "n": 20990,
+                "correct": 20804
+              },
+              "Mirai": {
+                "n": 6807,
+                "correct": 6756
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 356
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 358
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 9
+              }
+            }
+          }
+        },
+        "random_forest": {
+          "all": {
+            "n": 122880,
+            "tn": 2773,
+            "fp": 58,
+            "fn": 794,
+            "tp": 119255,
+            "accuracy": 0.99306640625,
+            "balanced_accuracy": 0.9864492868873551,
+            "f1": 0.9964405377628863,
+            "precision": 0.9995138836505661,
+            "recall": 0.9933860340361019,
+            "fpr": 0.020487460261391734,
+            "fnr": 0.006613965963898075,
+            "auc": 0.9989609447094985,
+            "ap": 0.9999756193261373,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2773
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 21
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89549
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21179
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6875
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 629
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 963
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 39
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 117882,
+            "tn": 2773,
+            "fp": 58,
+            "fn": 794,
+            "tp": 114257,
+            "accuracy": 0.9927724334503996,
+            "balanced_accuracy": 0.9863056262416956,
+            "f1": 0.996285412833637,
+            "precision": 0.999492630013559,
+            "recall": 0.9930987127447828,
+            "fpr": 0.020487460261391734,
+            "fnr": 0.006901287255217252,
+            "auc": 0.99891580648087,
+            "ap": 0.9999734607395316,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2773
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 21
+              },
+              "DDoS": {
+                "n": 84872,
+                "correct": 84829
+              },
+              "DoS": {
+                "n": 20990,
+                "correct": 20981
+              },
+              "Mirai": {
+                "n": 6807,
+                "correct": 6795
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 629
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 963
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 39
+              }
+            }
+          }
+        },
+        "gradient_boosting": {
+          "all": {
+            "n": 122880,
+            "tn": 2779,
+            "fp": 52,
+            "fn": 574,
+            "tp": 119475,
+            "accuracy": 0.9949055989583333,
+            "balanced_accuracy": 0.988425275621662,
+            "f1": 0.9973870504558052,
+            "precision": 0.9995649518518829,
+            "recall": 0.9952186190638822,
+            "fpr": 0.018368067820558106,
+            "fnr": 0.004781380936117752,
+            "auc": 0.9990430508860948,
+            "ap": 0.9999673412339497,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2779
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 21
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89592
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21188
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6887
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 776
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 978
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 33
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 117882,
+            "tn": 2779,
+            "fp": 52,
+            "fn": 574,
+            "tp": 114477,
+            "accuracy": 0.9946896048590964,
+            "balanced_accuracy": 0.988321420192684,
+            "f1": 0.9972732816447426,
+            "precision": 0.9995459665237625,
+            "recall": 0.9950109082059261,
+            "fpr": 0.018368067820558106,
+            "fnr": 0.004989091794073933,
+            "auc": 0.9990168244494008,
+            "ap": 0.999965275295072,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2779
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 21
+              },
+              "DDoS": {
+                "n": 84872,
+                "correct": 84872
+              },
+              "DoS": {
+                "n": 20990,
+                "correct": 20990
+              },
+              "Mirai": {
+                "n": 6807,
+                "correct": 6807
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 776
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 978
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 33
+              }
+            }
+          }
+        }
+      }
+    },
+    "reduced_sensitivity": {
+      "features": [
+        "flow_duration",
+        "Header_Length",
+        "Protocol Type",
+        "Duration",
+        "Rate",
+        "Srate",
+        "Drate",
+        "fin_flag_number",
+        "syn_flag_number",
+        "rst_flag_number",
+        "psh_flag_number",
+        "ack_flag_number",
+        "ece_flag_number",
+        "cwr_flag_number",
+        "ack_count",
+        "syn_count",
+        "fin_count",
+        "urg_count",
+        "rst_count",
+        "HTTP",
+        "HTTPS",
+        "DNS",
+        "Telnet",
+        "SMTP",
+        "SSH",
+        "IRC",
+        "TCP",
+        "UDP",
+        "DHCP",
+        "ARP",
+        "ICMP",
+        "IPv",
+        "LLC",
+        "Min",
+        "Max",
+        "AVG"
+      ],
+      "fit_count": 75000,
+      "novel_count": 116707,
+      "overlap_count": 6173,
+      "models": {
+        "majority": {
+          "all": {
+            "n": 122880,
+            "tn": 0,
+            "fp": 2831,
+            "fn": 0,
+            "tp": 120049,
+            "accuracy": 0.9769612630208333,
+            "balanced_accuracy": 0.5,
+            "f1": 0.9883463892742324,
+            "precision": 0.9769612630208333,
+            "recall": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "auc": 0.5,
+            "ap": 0.9769612630208333,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 0
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 37
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89592
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21188
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6887
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 962
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 1328
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 55
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 116707,
+            "tn": 0,
+            "fp": 2831,
+            "fn": 0,
+            "tp": 113876,
+            "accuracy": 0.9757426718191711,
+            "balanced_accuracy": 0.5,
+            "f1": 0.9877224253305751,
+            "precision": 0.9757426718191711,
+            "recall": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "auc": 0.5,
+            "ap": 0.9757426718191711,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 0
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 37
+              },
+              "DDoS": {
+                "n": 83916,
+                "correct": 83916
+              },
+              "DoS": {
+                "n": 20866,
+                "correct": 20866
+              },
+              "Mirai": {
+                "n": 6712,
+                "correct": 6712
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 962
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 1328
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 55
+              }
+            }
+          }
+        },
+        "logistic": {
+          "all": {
+            "n": 122880,
+            "tn": 2729,
+            "fp": 102,
+            "fn": 2814,
+            "tp": 117235,
+            "accuracy": 0.97626953125,
+            "balanced_accuracy": 0.9702649500070646,
+            "f1": 0.9877162090434988,
+            "precision": 0.9991307089835261,
+            "recall": 0.9765595715083007,
+            "fpr": 0.03602967149417167,
+            "fnr": 0.023440428491699222,
+            "auc": 0.9912733870452799,
+            "ap": 0.9997089085586,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2729
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 9
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 88683
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 20930
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6846
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 373
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 389
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 5
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 116707,
+            "tn": 2729,
+            "fp": 102,
+            "fn": 2802,
+            "tp": 111074,
+            "accuracy": 0.9751171737770656,
+            "balanced_accuracy": 0.9696823085150941,
+            "f1": 0.9870963155181913,
+            "precision": 0.9990825357990933,
+            "recall": 0.9753942885243598,
+            "fpr": 0.03602967149417167,
+            "fnr": 0.02460571147564017,
+            "auc": 0.990879085121361,
+            "ap": 0.999683036977503,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2729
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 9
+              },
+              "DDoS": {
+                "n": 83916,
+                "correct": 83017
+              },
+              "DoS": {
+                "n": 20866,
+                "correct": 20610
+              },
+              "Mirai": {
+                "n": 6712,
+                "correct": 6671
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 373
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 389
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 5
+              }
+            }
+          }
+        },
+        "random_forest": {
+          "all": {
+            "n": 122880,
+            "tn": 2737,
+            "fp": 94,
+            "fn": 1358,
+            "tp": 118691,
+            "accuracy": 0.98818359375,
+            "balanced_accuracy": 0.9777420687565177,
+            "f1": 0.9939204635855866,
+            "precision": 0.9992086542913667,
+            "recall": 0.9886879524194288,
+            "fpr": 0.0332038149063935,
+            "fnr": 0.011312047580571267,
+            "auc": 0.9976213851379814,
+            "ap": 0.9999441943765744,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2737
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 11
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89440
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21124
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6864
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 532
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 693
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 27
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 116707,
+            "tn": 2737,
+            "fp": 94,
+            "fn": 1358,
+            "tp": 112518,
+            "accuracy": 0.9875585868885328,
+            "balanced_accuracy": 0.9774354665325422,
+            "f1": 0.9935890643212886,
+            "precision": 0.9991652754590985,
+            "recall": 0.9880747479714778,
+            "fpr": 0.0332038149063935,
+            "fnr": 0.011925252028522253,
+            "auc": 0.9974924728961168,
+            "ap": 0.999937997769263,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2737
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 11
+              },
+              "DDoS": {
+                "n": 83916,
+                "correct": 83764
+              },
+              "DoS": {
+                "n": 20866,
+                "correct": 20802
+              },
+              "Mirai": {
+                "n": 6712,
+                "correct": 6689
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 532
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 693
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 27
+              }
+            }
+          }
+        },
+        "gradient_boosting": {
+          "all": {
+            "n": 122880,
+            "tn": 2768,
+            "fp": 63,
+            "fn": 1282,
+            "tp": 118767,
+            "accuracy": 0.9890543619791666,
+            "balanced_accuracy": 0.9835337033092271,
+            "f1": 0.9943695343667714,
+            "precision": 0.9994698308507952,
+            "recall": 0.9893210272472074,
+            "fpr": 0.02225362062875309,
+            "fnr": 0.01067897275279261,
+            "auc": 0.9978418237961992,
+            "ap": 0.9999487547402244,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2768
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 9
+              },
+              "DDoS": {
+                "n": 89592,
+                "correct": 89460
+              },
+              "DoS": {
+                "n": 21188,
+                "correct": 21121
+              },
+              "Mirai": {
+                "n": 6887,
+                "correct": 6854
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 547
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 754
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 22
+              }
+            }
+          },
+          "novel_features_only": {
+            "n": 116707,
+            "tn": 2768,
+            "fp": 63,
+            "fn": 1282,
+            "tp": 112594,
+            "accuracy": 0.9884754127858655,
+            "balanced_accuracy": 0.9832442599726022,
+            "f1": 0.9940626751952254,
+            "precision": 0.9994407804219889,
+            "recall": 0.9887421405739576,
+            "fpr": 0.02225362062875309,
+            "fnr": 0.011257859426042361,
+            "auc": 0.9977249324557964,
+            "ap": 0.9999430693421105,
+            "families": {
+              "Benign": {
+                "n": 2831,
+                "correct": 2768
+              },
+              "BruteForce": {
+                "n": 37,
+                "correct": 9
+              },
+              "DDoS": {
+                "n": 83916,
+                "correct": 83784
+              },
+              "DoS": {
+                "n": 20866,
+                "correct": 20799
+              },
+              "Mirai": {
+                "n": 6712,
+                "correct": 6679
+              },
+              "Recon": {
+                "n": 962,
+                "correct": 547
+              },
+              "Spoofing": {
+                "n": 1328,
+                "correct": 754
+              },
+              "Web-based": {
+                "n": 55,
+                "correct": 22
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitation": "Separate shuffled derivative shards; original capture identifiers absent. Reduced features are a sensitivity check, not proof of no leakage."
+}

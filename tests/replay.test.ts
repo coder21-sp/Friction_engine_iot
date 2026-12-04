@@ -49,3 +49,18 @@ test('workflow HFS preserves existing weights and the upper cap', () => {
   assert(Math.abs(calculateFrictionScore(metrics) - 0.345) < 1e-12);
   assert.equal(calculateFrictionScore({ ...metrics, avgTime: 600 }), 1);
 });
+
+test('research replay preserves an incorrect prediction and explicitly simulated HFS', async () => {
+  const { readFileSync } = await import('node:fs');
+  const rows = parseReplayDataset(readFileSync('research/advanced/output/iot23_demo_SIMULATED_HFS.json', 'utf8'));
+  assert.equal(rows.length, 40);
+  assert(rows.every(row => row.hfs_source === 'simulated'));
+  assert(rows.some(row => row.label !== row.ml_prediction));
+});
+
+test('network-only observations retain missing HFS and combined risk', () => {
+  const technical = { ...benign, human_friction_score: null, hfs_source: 'not_available', combined_risk_score: null };
+  assert.equal(parse(technical)[0].human_friction_score, null);
+  assert.throws(() => parse({ ...technical, combined_risk_score: 0 }), /needs HFS/);
+  assert.throws(() => parse({ ...technical, hfs_source: 'measured' }), /Row 1/);
+});

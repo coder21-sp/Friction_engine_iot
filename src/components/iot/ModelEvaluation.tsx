@@ -1,3 +1,4 @@
+import { FlowPrediction, ResearchBenchmarks } from './ResearchEvaluation';
 import { useState } from 'react';
 import { useReplayCatalog } from './ReplayProvider';
 import { useLiveSnapshot } from '@/hooks/use-live-snapshot';
@@ -45,6 +46,8 @@ export function ModelEvaluation({ demoMode }: { demoMode: boolean }) {
       {demoMode
         ? <p className="text-sm text-muted-foreground">Live model status is available in the private workspace. You can compare predictions from files imported in Dataset Replay.</p>
         : <PrivateModelStatus />}
+      <ResearchBenchmarks />
+      {!demoMode && <FlowPrediction />}
       <div className="rounded-sm border p-4">
         <h2 className="font-semibold">Dataset evaluation</h2>
         <p className="mt-1 text-sm text-muted-foreground">Compare imported predictions that include a model ID and a matching dataset label.</p>

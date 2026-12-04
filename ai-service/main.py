@@ -353,6 +353,22 @@ async def train_friction_predictor(request: TrainingRequest, _: None = Depends(r
         raise HTTPException(status_code=500, detail=str(error))
 
 
+class IoTMLRequest(BaseModel):
+    flow: dict[str, Any]
+    workflow: Optional[dict[str, Any]] = None
+    expected_time: Optional[float] = None
+    workflow_source: Optional[str] = None
+
+
+@app.post("/iot/ml/predict")
+async def predict_iot_ml(request: IoTMLRequest, _: None = Depends(require_internal_key)):
+    from iot_ml import predict
+    try:
+        return await asyncio.to_thread(predict, request.flow, request.workflow, request.expected_time, request.workflow_source)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 if __name__ == "__main__":
     import uvicorn
 

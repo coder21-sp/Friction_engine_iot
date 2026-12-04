@@ -19,7 +19,7 @@ export function ReplayProvider({ children }: { children: ReactNode }) {
   const selected = datasets.find((dataset) => dataset.id === selectedId);
 
   function add(dataset: Dataset) {
-    setDatasets((previous) => [...previous, dataset]);
+    setDatasets((previous) => previous.some(item => item.id === dataset.id) ? previous : [...previous, dataset]);
     select(dataset.id);
   }
 

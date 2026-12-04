@@ -144,3 +144,30 @@ test('demo can open all seven security pages but cannot access private data or a
   assert(adminSnapshot.events.length > 0);
   assert(!demoSnapshot.events.some((row: { event_id: string }) => row.event_id === adminSnapshot.events[0].event_id));
 });
+
+test('portable inference separates roles, evidence and missing workflow scores', async () => {
+  assert(email && password);
+  const flow = { duration: 1, src_bytes: 12, dst_bytes: 0, missed_bytes: 0, src_pkts: 1, src_ip_bytes: 52, dst_pkts: 0, dst_ip_bytes: 0, proto: 'tcp', service: '-', conn_state: 'S0' };
+  const path = '/api/iot/ml/predict';
+  const post = (body: unknown, cookie?: string) => request(path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: JSON.stringify(body) });
+  assert.equal((await post({ flow })).status, 401);
+  const demo = await request('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: process.env.HFME_TEST_DEMO_EMAIL, password: process.env.HFME_TEST_DEMO_PASSWORD }) });
+  assert.equal((await post({ flow }, sessionCookie(demo))).status, 403);
+  const cookie = sessionCookie(await login(password));
+  assert.equal((await post({ flow: {} }, cookie)).status, 422);
+  const response = await post({ flow }, cookie);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.model, 'ton_logistic_v1');
+  assert.equal(result.ml_prediction, result.technical_ml_score >= 50 ? 'attack' : 'benign');
+  assert.equal(result.hfs_source, 'not_available');
+  assert.equal(result.hfs, null);
+  assert.equal(result.combined_experimental_risk, null);
+  assert.equal(Object.keys(result.logit_contributions).length, 11);
+  const paired = await post({ flow, workflow: { avgTime: 75, retries: 2, idleTime: 12, backNav: 1, dropOffRate: 0.1 }, expected_time: 60, workflow_source: 'simulated' }, cookie);
+  assert.equal(paired.status, 200);
+  const scored = await paired.json();
+  assert.equal(scored.hfs, 19.25);
+  assert.equal(scored.hfs_source, 'simulated');
+  assert(Math.abs(scored.combined_experimental_risk - (0.7 * result.technical_ml_score + 0.3 * scored.hfs)) <= 0.005001);
+});
