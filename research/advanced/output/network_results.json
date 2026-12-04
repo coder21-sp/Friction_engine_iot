@@ -1,0 +1,1693 @@
+{
+  "schema": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "missed_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "proto",
+    "service",
+    "conn_state"
+  ],
+  "seed": 42,
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "source_hashes": {
+    "ton.csv": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+    "20.log": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+    "21.log": "b63db259aead078f50fc150aa97ace4d1f69576e1245334962759d978ce437eb",
+    "3.log": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+    "34.log": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e",
+    "42.log": "269fa1b22d9a37e159cf41b81a213a0032d21306f5d39b4c20cb0d211b04e8aa",
+    "44.log": "12cd99bcda78140dd5f31cf3d786642f150e42e0ebc3599190f35314e406f71f"
+  },
+  "datasets": {
+    "ton": {
+      "train": {
+        "n": 143616,
+        "labels": {
+          "1": 105252,
+          "0": 38364
+        },
+        "groups": 753
+      },
+      "test": {
+        "n": 67427,
+        "labels": {
+          "1": 55791,
+          "0": 11636
+        },
+        "groups": 251
+      },
+      "groups_disjoint": true,
+      "test_groups": null,
+      "fit": {
+        "n": 55505,
+        "labels": {
+          "1": 40580,
+          "0": 14925
+        },
+        "groups": 697
+      }
+    },
+    "iot23": {
+      "train": {
+        "n": 163738,
+        "labels": {
+          "1": 151589,
+          "0": 12149
+        },
+        "groups": 3
+      },
+      "test": {
+        "n": 26668,
+        "labels": {
+          "1": 21262,
+          "0": 5406
+        },
+        "groups": 3
+      },
+      "groups_disjoint": true,
+      "test_groups": [
+        "21",
+        "34",
+        "44"
+      ],
+      "fit": {
+        "n": 23420,
+        "labels": {
+          "1": 16643,
+          "0": 6777
+        },
+        "groups": 3
+      }
+    }
+  },
+  "runs": {
+    "ton/majority": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 0,
+          "fp": 11636,
+          "fn": 0,
+          "tp": 55791,
+          "accuracy": 0.8274281815889777,
+          "balanced_accuracy": 0.5,
+          "precision": 0.8274281815889777,
+          "recall": 1.0,
+          "f1": 0.9055657452644906,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.8274281815889777,
+          "auc": 0.5,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7837
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11677
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12747
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 416
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 0
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10783
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 35
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8363
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 3933
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 41068,
+          "tn": 0,
+          "fp": 9873,
+          "fn": 0,
+          "tp": 31195,
+          "accuracy": 0.7595938443557028,
+          "balanced_accuracy": 0.5,
+          "precision": 0.7595938443557028,
+          "recall": 1.0,
+          "f1": 0.8633740641822233,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.7595938443557028,
+          "auc": 0.5,
+          "families": {
+            "ddos": {
+              "n": 3371,
+              "correct": 3371
+            },
+            "dos": {
+              "n": 3740,
+              "correct": 3740
+            },
+            "injection": {
+              "n": 12602,
+              "correct": 12602
+            },
+            "mitm": {
+              "n": 414,
+              "correct": 414
+            },
+            "normal": {
+              "n": 9873,
+              "correct": 0
+            },
+            "password": {
+              "n": 8879,
+              "correct": 8879
+            },
+            "ransomware": {
+              "n": 24,
+              "correct": 24
+            },
+            "scanning": {
+              "n": 1328,
+              "correct": 1328
+            },
+            "xss": {
+              "n": 837,
+              "correct": 837
+            }
+          }
+        },
+        "overlap_rows": 26359
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 0,
+          "fp": 5406,
+          "fn": 0,
+          "tp": 21262,
+          "accuracy": 0.7972851357432128,
+          "balanced_accuracy": 0.5,
+          "precision": 0.7972851357432128,
+          "recall": 1.0,
+          "f1": 0.8872105153348634,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.7972851357432128,
+          "auc": 0.5,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 0
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 6720
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 14
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14395
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 122
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 26666,
+          "tn": 0,
+          "fp": 5406,
+          "fn": 0,
+          "tp": 21260,
+          "accuracy": 0.7972699317482937,
+          "balanced_accuracy": 0.5,
+          "precision": 0.7972699317482937,
+          "recall": 1.0,
+          "f1": 0.8872011016984518,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.7972699317482937,
+          "auc": 0.5,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 0
+            },
+            "C&C": {
+              "n": 6718,
+              "correct": 6718
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 14
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14395
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 122
+            }
+          }
+        },
+        "overlap_rows": 2
+      }
+    },
+    "ton/logistic": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 7858,
+          "fp": 3778,
+          "fn": 605,
+          "tp": 55186,
+          "accuracy": 0.9349963664407434,
+          "balanced_accuracy": 0.8322369678704196,
+          "precision": 0.9359270063089342,
+          "recall": 0.9891559570540052,
+          "f1": 0.9618055858132544,
+          "fpr": 0.32468202131316604,
+          "fnr": 0.010844042945994874,
+          "ap": 0.9965765019510976,
+          "auc": 0.983503165903287,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7697
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11436
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12703
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 264
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 7858
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10778
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 21
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8356
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 3931
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 41068,
+          "tn": 6107,
+          "fp": 3766,
+          "fn": 544,
+          "tp": 30651,
+          "accuracy": 0.8950521086977695,
+          "balanced_accuracy": 0.8005584823718996,
+          "precision": 0.8905773309701601,
+          "recall": 0.9825613079019073,
+          "f1": 0.9343107968054624,
+          "fpr": 0.381444343158108,
+          "fnr": 0.017438692098092644,
+          "ap": 0.9919422528048849,
+          "auc": 0.9735011014300595,
+          "families": {
+            "ddos": {
+              "n": 3371,
+              "correct": 3286
+            },
+            "dos": {
+              "n": 3740,
+              "correct": 3502
+            },
+            "injection": {
+              "n": 12602,
+              "correct": 12559
+            },
+            "mitm": {
+              "n": 414,
+              "correct": 264
+            },
+            "normal": {
+              "n": 9873,
+              "correct": 6107
+            },
+            "password": {
+              "n": 8879,
+              "correct": 8874
+            },
+            "ransomware": {
+              "n": 24,
+              "correct": 10
+            },
+            "scanning": {
+              "n": 1328,
+              "correct": 1321
+            },
+            "xss": {
+              "n": 837,
+              "correct": 835
+            }
+          }
+        },
+        "overlap_rows": 26359
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 4057,
+          "fp": 1349,
+          "fn": 36,
+          "tp": 21226,
+          "accuracy": 0.9480650967451627,
+          "balanced_accuracy": 0.8743846438109003,
+          "precision": 0.9402436323366556,
+          "recall": 0.9983068384912049,
+          "f1": 0.9684056846955768,
+          "fpr": 0.24953755086940438,
+          "fnr": 0.0016931615087950333,
+          "ap": 0.9987994831412791,
+          "auc": 0.9958427210811344,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 4057
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 6720
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 0
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 11
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14383
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 112
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 26666,
+          "tn": 4057,
+          "fp": 1349,
+          "fn": 36,
+          "tp": 21224,
+          "accuracy": 0.9480612015300383,
+          "balanced_accuracy": 0.8743845641701897,
+          "precision": 0.9402383378372392,
+          "recall": 0.9983066792097837,
+          "f1": 0.968402801542217,
+          "fpr": 0.24953755086940438,
+          "fnr": 0.0016933207902163688,
+          "ap": 0.9987997668730926,
+          "auc": 0.9958439744487937,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 4057
+            },
+            "C&C": {
+              "n": 6718,
+              "correct": 6718
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 0
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 11
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14383
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 112
+            }
+          }
+        },
+        "overlap_rows": 2
+      }
+    },
+    "ton/random_forest": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 10246,
+          "fp": 1390,
+          "fn": 202,
+          "tp": 55589,
+          "accuracy": 0.9763892802586501,
+          "balanced_accuracy": 0.9384612431559396,
+          "precision": 0.9756050474736306,
+          "recall": 0.9963793443386926,
+          "f1": 0.9858827702403121,
+          "fpr": 0.11945685802681334,
+          "fnr": 0.0036206556613073795,
+          "ap": 0.9992810005271147,
+          "auc": 0.9966580688279235,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7747
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11662
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12732
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 386
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 10246
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10780
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 15
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8361
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 3906
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 41068,
+          "tn": 8495,
+          "fp": 1378,
+          "fn": 188,
+          "tp": 31007,
+          "accuracy": 0.9618681211648973,
+          "balanced_accuracy": 0.9272004107559498,
+          "precision": 0.9574494364675004,
+          "recall": 0.9939733931719827,
+          "f1": 0.9753696130858761,
+          "fpr": 0.13957257166008305,
+          "fnr": 0.00602660682801731,
+          "ap": 0.9991152042094782,
+          "auc": 0.9970219690372264,
+          "families": {
+            "ddos": {
+              "n": 3371,
+              "correct": 3286
+            },
+            "dos": {
+              "n": 3740,
+              "correct": 3726
+            },
+            "injection": {
+              "n": 12602,
+              "correct": 12588
+            },
+            "mitm": {
+              "n": 414,
+              "correct": 385
+            },
+            "normal": {
+              "n": 9873,
+              "correct": 8495
+            },
+            "password": {
+              "n": 8879,
+              "correct": 8876
+            },
+            "ransomware": {
+              "n": 24,
+              "correct": 10
+            },
+            "scanning": {
+              "n": 1328,
+              "correct": 1326
+            },
+            "xss": {
+              "n": 837,
+              "correct": 810
+            }
+          }
+        },
+        "overlap_rows": 26359
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 3865,
+          "fp": 1541,
+          "fn": 14275,
+          "tp": 6987,
+          "accuracy": 0.40692965351732413,
+          "balanced_accuracy": 0.5217803926997435,
+          "precision": 0.8193011257035647,
+          "recall": 0.32861442949863606,
+          "f1": 0.46908358509566966,
+          "fpr": 0.2850536440991491,
+          "fnr": 0.6713855705013639,
+          "ap": 0.8966714677190071,
+          "auc": 0.6709626846747168,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 3865
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 6720
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 0
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 14
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 132
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 121
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 26666,
+          "tn": 3865,
+          "fp": 1541,
+          "fn": 14275,
+          "tp": 6985,
+          "accuracy": 0.40688517212930325,
+          "balanced_accuracy": 0.5217488129457217,
+          "precision": 0.8192587379779498,
+          "recall": 0.32855126999059264,
+          "f1": 0.469012287651917,
+          "fpr": 0.2850536440991491,
+          "fnr": 0.6714487300094073,
+          "ap": 0.8966439020670292,
+          "auc": 0.6709318528348523,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 3865
+            },
+            "C&C": {
+              "n": 6718,
+              "correct": 6718
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 0
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 14
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 132
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 121
+            }
+          }
+        },
+        "overlap_rows": 2
+      }
+    },
+    "ton/gradient_boosting": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 8924,
+          "fp": 2712,
+          "fn": 308,
+          "tp": 55483,
+          "accuracy": 0.9552108205911578,
+          "balanced_accuracy": 0.8807048064438352,
+          "precision": 0.9533980582524272,
+          "recall": 0.9944793963184027,
+          "f1": 0.973505518221536,
+          "fpr": 0.2330697834307322,
+          "fnr": 0.00552060368159739,
+          "ap": 0.9913130383680392,
+          "auc": 0.9586308575751326,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7748
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11651
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12653
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 371
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 8924
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10776
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 19
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8361
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 3904
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 41068,
+          "tn": 7173,
+          "fp": 2700,
+          "fn": 304,
+          "tp": 30891,
+          "accuracy": 0.9268530242524593,
+          "balanced_accuracy": 0.8583908700278762,
+          "precision": 0.9196213271411985,
+          "recall": 0.9902548485334188,
+          "f1": 0.9536319575216868,
+          "fpr": 0.27347310847766637,
+          "fnr": 0.009745151466581182,
+          "ap": 0.993275080337826,
+          "auc": 0.9784179223599239,
+          "families": {
+            "ddos": {
+              "n": 3371,
+              "correct": 3284
+            },
+            "dos": {
+              "n": 3740,
+              "correct": 3715
+            },
+            "injection": {
+              "n": 12602,
+              "correct": 12508
+            },
+            "mitm": {
+              "n": 414,
+              "correct": 370
+            },
+            "normal": {
+              "n": 9873,
+              "correct": 7173
+            },
+            "password": {
+              "n": 8879,
+              "correct": 8872
+            },
+            "ransomware": {
+              "n": 24,
+              "correct": 8
+            },
+            "scanning": {
+              "n": 1328,
+              "correct": 1326
+            },
+            "xss": {
+              "n": 837,
+              "correct": 808
+            }
+          }
+        },
+        "overlap_rows": 26359
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 3548,
+          "fp": 1858,
+          "fn": 16923,
+          "tp": 4339,
+          "accuracy": 0.2957477126143693,
+          "balanced_accuracy": 0.4301904001076296,
+          "precision": 0.7001775052444731,
+          "recall": 0.20407299407393473,
+          "f1": 0.3160348155431735,
+          "fpr": 0.34369219385867555,
+          "fnr": 0.7959270059260652,
+          "ap": 0.8761612063486283,
+          "auc": 0.6284313542789947,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 3548
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 4299
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 8
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 8
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 13
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 11
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 26666,
+          "tn": 3548,
+          "fp": 1858,
+          "fn": 16923,
+          "tp": 4337,
+          "accuracy": 0.2956948923723093,
+          "balanced_accuracy": 0.4301529623368899,
+          "precision": 0.7000807102502018,
+          "recall": 0.2039981185324553,
+          "f1": 0.315935166636314,
+          "fpr": 0.34369219385867555,
+          "fnr": 0.7960018814675447,
+          "ap": 0.87614124746712,
+          "auc": 0.6284042825138717,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 3548
+            },
+            "C&C": {
+              "n": 6718,
+              "correct": 4297
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 8
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 8
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 13
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 11
+            }
+          }
+        },
+        "overlap_rows": 2
+      }
+    },
+    "iot23/majority": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 0,
+          "fp": 11636,
+          "fn": 0,
+          "tp": 55791,
+          "accuracy": 0.8274281815889777,
+          "balanced_accuracy": 0.5,
+          "precision": 0.8274281815889777,
+          "recall": 1.0,
+          "f1": 0.9055657452644906,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.8274281815889777,
+          "auc": 0.5,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7837
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11677
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12747
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 416
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 0
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10783
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 35
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8363
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 3933
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 67426,
+          "tn": 0,
+          "fp": 11636,
+          "fn": 0,
+          "tp": 55790,
+          "accuracy": 0.8274256221635571,
+          "balanced_accuracy": 0.5,
+          "precision": 0.8274256221635571,
+          "recall": 1.0,
+          "f1": 0.9055642124399429,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.8274256221635571,
+          "auc": 0.5,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 7837
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 11677
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 12747
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 416
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 0
+            },
+            "password": {
+              "n": 10783,
+              "correct": 10783
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 35
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 8363
+            },
+            "xss": {
+              "n": 3932,
+              "correct": 3932
+            }
+          }
+        },
+        "overlap_rows": 1
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 0,
+          "fp": 5406,
+          "fn": 0,
+          "tp": 21262,
+          "accuracy": 0.7972851357432128,
+          "balanced_accuracy": 0.5,
+          "precision": 0.7972851357432128,
+          "recall": 1.0,
+          "f1": 0.8872105153348634,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.7972851357432128,
+          "auc": 0.5,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 0
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 6720
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 14
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14395
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 122
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 22869,
+          "tn": 0,
+          "fp": 1742,
+          "fn": 0,
+          "tp": 21127,
+          "accuracy": 0.9238270147361056,
+          "balanced_accuracy": 0.5,
+          "precision": 0.9238270147361056,
+          "recall": 1.0,
+          "f1": 0.9604054914083099,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "ap": 0.9238270147361056,
+          "auc": 0.5,
+          "families": {
+            "Benign": {
+              "n": 1742,
+              "correct": 0
+            },
+            "C&C": {
+              "n": 6586,
+              "correct": 6586
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 13,
+              "correct": 13
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 14395
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 122
+            }
+          }
+        },
+        "overlap_rows": 3799
+      }
+    },
+    "iot23/logistic": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 6593,
+          "fp": 5043,
+          "fn": 45988,
+          "tp": 9803,
+          "accuracy": 0.2431666839693298,
+          "balanced_accuracy": 0.3711564938324211,
+          "precision": 0.6603125420988819,
+          "recall": 0.17570934380097147,
+          "f1": 0.27755991902260857,
+          "fpr": 0.43339635613612926,
+          "fnr": 0.8242906561990285,
+          "ap": 0.8632511919765226,
+          "auc": 0.6180683966745975,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 120
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 256
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 1268
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 72
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 6593
+            },
+            "password": {
+              "n": 10783,
+              "correct": 480
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 0
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 6986
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 621
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 67426,
+          "tn": 6593,
+          "fp": 5043,
+          "fn": 45988,
+          "tp": 9802,
+          "accuracy": 0.24315545931836383,
+          "balanced_accuracy": 0.37114910639151594,
+          "precision": 0.6602896598181206,
+          "recall": 0.17569456891916113,
+          "f1": 0.27753946343880515,
+          "fpr": 0.43339635613612926,
+          "fnr": 0.8243054310808389,
+          "ap": 0.8632442330678429,
+          "auc": 0.6180617002163554,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 120
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 256
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 1268
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 72
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 6593
+            },
+            "password": {
+              "n": 10783,
+              "correct": 480
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 0
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 6986
+            },
+            "xss": {
+              "n": 3932,
+              "correct": 620
+            }
+          }
+        },
+        "overlap_rows": 1
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 5302,
+          "fp": 104,
+          "fn": 15920,
+          "tp": 5342,
+          "accuracy": 0.3991300434978251,
+          "balanced_accuracy": 0.6160042355833757,
+          "precision": 0.9809034153507161,
+          "recall": 0.2512463549995297,
+          "f1": 0.40002995357196347,
+          "fpr": 0.019237883832778396,
+          "fnr": 0.7487536450004704,
+          "ap": 0.9871323594898673,
+          "auc": 0.9806052767033553,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 5302
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 5081
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 13
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 125
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 112
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 22869,
+          "tn": 1638,
+          "fp": 104,
+          "fn": 15920,
+          "tp": 5207,
+          "accuracy": 0.29931348113166295,
+          "balanced_accuracy": 0.5933801904473939,
+          "precision": 0.9804180003765769,
+          "recall": 0.2464618734321011,
+          "f1": 0.39390271578788105,
+          "fpr": 0.05970149253731343,
+          "fnr": 0.7535381265678989,
+          "ap": 0.9872564610302917,
+          "auc": 0.9418305603252148,
+          "families": {
+            "Benign": {
+              "n": 1742,
+              "correct": 1638
+            },
+            "C&C": {
+              "n": 6586,
+              "correct": 4947
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 13,
+              "correct": 12
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 125
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 112
+            }
+          }
+        },
+        "overlap_rows": 3799
+      }
+    },
+    "iot23/random_forest": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 6610,
+          "fp": 5026,
+          "fn": 46737,
+          "tp": 9054,
+          "accuracy": 0.23231049876162368,
+          "balanced_accuracy": 0.36517443320652243,
+          "precision": 0.6430397727272728,
+          "recall": 0.16228423939345055,
+          "f1": 0.2591633152523937,
+          "fpr": 0.43193537298040563,
+          "fnr": 0.8377157606065494,
+          "ap": 0.7723620022284737,
+          "auc": 0.4059912553985689,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 72
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 261
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 663
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 72
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 6610
+            },
+            "password": {
+              "n": 10783,
+              "correct": 475
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 0
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 6991
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 520
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 67426,
+          "tn": 6610,
+          "fp": 5026,
+          "fn": 46737,
+          "tp": 9053,
+          "accuracy": 0.23229911310177084,
+          "balanced_accuracy": 0.3651669254474204,
+          "precision": 0.6430144186376874,
+          "recall": 0.16226922387524645,
+          "f1": 0.2591421088036182,
+          "fpr": 0.43193537298040563,
+          "fnr": 0.8377307761247536,
+          "ap": 0.772347670683973,
+          "auc": 0.4059806112533059,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 72
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 261
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 663
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 72
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 6610
+            },
+            "password": {
+              "n": 10783,
+              "correct": 475
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 0
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 6991
+            },
+            "xss": {
+              "n": 3932,
+              "correct": 519
+            }
+          }
+        },
+        "overlap_rows": 1
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 5309,
+          "fp": 97,
+          "fn": 18555,
+          "tp": 2707,
+          "accuracy": 0.3005849707514624,
+          "balanced_accuracy": 0.5546866563707247,
+          "precision": 0.9654065620542083,
+          "recall": 0.12731633900855988,
+          "f1": 0.22496468046206267,
+          "fpr": 0.01794302626711062,
+          "fnr": 0.8726836609914401,
+          "ap": 0.9858615974603459,
+          "auc": 0.9652334867423826,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 5309
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 2434
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 8
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 133
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 121
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 22869,
+          "tn": 1645,
+          "fp": 97,
+          "fn": 18420,
+          "tp": 2707,
+          "accuracy": 0.19030128121037213,
+          "balanced_accuracy": 0.5362233791736889,
+          "precision": 0.9654065620542083,
+          "recall": 0.1281298811946798,
+          "f1": 0.22623375538005097,
+          "fpr": 0.05568312284730195,
+          "fnr": 0.8718701188053202,
+          "ap": 0.989777138552062,
+          "auc": 0.9445128110209009,
+          "families": {
+            "Benign": {
+              "n": 1742,
+              "correct": 1645
+            },
+            "C&C": {
+              "n": 6586,
+              "correct": 2434
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 13,
+              "correct": 8
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 133
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 121
+            }
+          }
+        },
+        "overlap_rows": 3799
+      }
+    },
+    "iot23/gradient_boosting": {
+      "ton": {
+        "all": {
+          "n": 67427,
+          "tn": 3952,
+          "fp": 7684,
+          "fn": 46562,
+          "tp": 9229,
+          "accuracy": 0.19548548800925444,
+          "balanced_accuracy": 0.2525282798218236,
+          "precision": 0.5456749246142021,
+          "recall": 0.1654209460307218,
+          "f1": 0.2538787411971831,
+          "fpr": 0.6603643863870746,
+          "fnr": 0.8345790539692782,
+          "ap": 0.7308299039645277,
+          "auc": 0.3100217133175645,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 187
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 358
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 682
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 87
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 3952
+            },
+            "password": {
+              "n": 10783,
+              "correct": 458
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 16
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 7001
+            },
+            "xss": {
+              "n": 3933,
+              "correct": 440
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 67426,
+          "tn": 3952,
+          "fp": 7684,
+          "fn": 46562,
+          "tp": 9228,
+          "accuracy": 0.19547355619493964,
+          "balanced_accuracy": 0.2525208001744498,
+          "precision": 0.5456480605487228,
+          "recall": 0.16540598673597418,
+          "f1": 0.25385821572996614,
+          "fpr": 0.6603643863870746,
+          "fnr": 0.8345940132640258,
+          "ap": 0.7308301173754893,
+          "auc": 0.31001693941289304,
+          "families": {
+            "ddos": {
+              "n": 7837,
+              "correct": 187
+            },
+            "dos": {
+              "n": 11677,
+              "correct": 358
+            },
+            "injection": {
+              "n": 12747,
+              "correct": 682
+            },
+            "mitm": {
+              "n": 416,
+              "correct": 87
+            },
+            "normal": {
+              "n": 11636,
+              "correct": 3952
+            },
+            "password": {
+              "n": 10783,
+              "correct": 458
+            },
+            "ransomware": {
+              "n": 35,
+              "correct": 16
+            },
+            "scanning": {
+              "n": 8363,
+              "correct": 7001
+            },
+            "xss": {
+              "n": 3932,
+              "correct": 439
+            }
+          }
+        },
+        "overlap_rows": 1
+      },
+      "iot23": {
+        "all": {
+          "n": 26668,
+          "tn": 5387,
+          "fp": 19,
+          "fn": 21228,
+          "tp": 34,
+          "accuracy": 0.20327733613319335,
+          "balanced_accuracy": 0.4990422417940009,
+          "precision": 0.6415094339622641,
+          "recall": 0.0015990969805286426,
+          "f1": 0.0031902416138869343,
+          "fpr": 0.003514613392526822,
+          "fnr": 0.9984009030194714,
+          "ap": 0.978616723282312,
+          "auc": 0.938416130824236,
+          "families": {
+            "Benign": {
+              "n": 5406,
+              "correct": 5387
+            },
+            "C&C": {
+              "n": 6720,
+              "correct": 11
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 14,
+              "correct": 2
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 5
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 5
+            }
+          }
+        },
+        "novel_features_only": {
+          "n": 22869,
+          "tn": 1723,
+          "fp": 19,
+          "fn": 21093,
+          "tp": 34,
+          "accuracy": 0.07682889501071319,
+          "balanced_accuracy": 0.49535115582505607,
+          "precision": 0.6415094339622641,
+          "recall": 0.0016093150944289298,
+          "f1": 0.003210576015108593,
+          "fpr": 0.010907003444316877,
+          "fnr": 0.998390684905571,
+          "ap": 0.9882160807777217,
+          "auc": 0.9349888517949265,
+          "families": {
+            "Benign": {
+              "n": 1742,
+              "correct": 1723
+            },
+            "C&C": {
+              "n": 6586,
+              "correct": 11
+            },
+            "C&C-FileDownload": {
+              "n": 11,
+              "correct": 11
+            },
+            "C&C-Torii": {
+              "n": 13,
+              "correct": 2
+            },
+            "DDoS": {
+              "n": 14395,
+              "correct": 5
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 122,
+              "correct": 5
+            }
+          }
+        },
+        "overlap_rows": 3799
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useTransition } from 'react';
+import { Activity, LayoutDashboard, LogOut, Settings, Shield, Workflow } from 'lucide-react';
 
 
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { ConnectionBadge } from '@/components/live/ConnectionBadge';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Dashboard' },
-  { href: '/workflows', label: 'Workflows' },
-  { href: '/iot-security', label: 'IoT Security' },
-  { href: '/admin', label: 'Admin' },
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/workflows', label: 'Workflows', icon: Workflow },
+  { href: '/iot-security', label: 'IoT Security', icon: Activity },
+  { href: '/admin', label: 'Admin', icon: Settings },
 ];
 
 export function AppShell({
@@ -25,92 +25,48 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   function signOut() {
     startTransition(async () => {
       await fetch('/api/auth/logout', { method: 'POST' });
-      router.push('/login');
-      router.refresh();
+      window.location.assign('/login');
     });
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-card ">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div>
-              <p className="text-sm uppercase tracking-wider text-primary">HFME 2.0</p>
-              <p className="text-sm text-muted-foreground">Workflow monitoring</p>
-            </div>
-          </div>
-
-          <div className="hidden items-center gap-2 md:flex">
-            {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-sm px-4 py-2 text-sm transition ${
-                    active
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-3">
-            {connectionStatus ? (
+    <div className="min-h-screen bg-white text-foreground">
+      <header className="sticky top-0 z-50 flex min-h-14 flex-wrap items-center justify-between gap-3 border-b bg-white px-4 py-2 text-[#24364B] sm:px-6">
+        <Link href="/" className="flex items-center gap-3 font-semibold">
+          <Shield size={22} className="text-primary" aria-hidden="true" />
+          HFME <span className="hidden border-l border-border pl-3 text-sm font-normal text-muted-foreground sm:inline">Security workspace</span>
+        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          {connectionStatus && (
+            <div className="rounded bg-card text-foreground">
               <ConnectionBadge status={connectionStatus} timestamp={connectionTimestamp} />
-            ) : null}
-            <ThemeToggle />
-            <button
-              className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-border hover:bg-secondary disabled:opacity-60"
-              disabled={isPending}
-              onClick={signOut}
-              type="button"
-            >
-
-              Sign out
-            </button>
-          </div>
+            </div>
+          )}
+          <button type="button" disabled={isPending} onClick={signOut}
+            className="flex items-center gap-2 rounded px-3 py-2 text-sm hover:bg-secondary disabled:opacity-60">
+            <LogOut size={16} aria-hidden="true" /> Sign out
+          </button>
         </div>
-
-        {/* Mobile Navigation */}
-        <div className="flex items-center gap-2 overflow-x-auto px-4 pb-3 sm:px-6 md:hidden">
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+      </header>
+      <div className="md:grid md:min-h-[calc(100vh-3.5rem)] md:grid-cols-[13rem_minmax(0,1fr)]">
+        <nav aria-label="Workspace" className="flex flex-wrap gap-1 border-b bg-[#F1F3F6] p-3 md:block md:space-y-1 md:border-b-0 md:border-r md:py-6">
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || (href !== '/' && pathname.startsWith(href + '/'));
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-medium transition ${
-                  active
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                }`}
-              >
-                {item.label}
+              <Link key={href} href={href} aria-current={active ? 'page' : undefined}
+                className={`flex items-center gap-2.5 rounded border-l-2 px-3 py-2.5 text-sm ${active ? 'border-primary bg-accent font-semibold text-primary' : 'border-transparent text-muted-foreground hover:bg-secondary hover:text-foreground'}`}>
+                <Icon size={17} aria-hidden="true" /> {label}
               </Link>
             );
           })}
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+        </nav>
+        <main className="console-content mx-auto w-full max-w-[96rem] px-4 py-7 sm:px-6 lg:px-8">{children}</main>
+      </div>
     </div>
   );
 }

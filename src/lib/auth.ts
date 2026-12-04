@@ -6,7 +6,9 @@ export const SESSION_COOKIE_NAME = 'hfme_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12;
 
 function getAuthSecret() {
-  return process.env.AUTH_SECRET || 'hfme-local-auth-secret';
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.length < 32) throw new Error('Set a unique AUTH_SECRET of at least 32 characters.');
+  return secret;
 }
 
 function encodeBase64Url(input: Uint8Array) {
@@ -67,7 +69,11 @@ export async function verifySessionToken(token?: string | null): Promise<AuthSes
 
     const session = JSON.parse(new TextDecoder().decode(payload)) as AuthSession;
 
-    if (!session.exp || session.exp < Date.now()) {
+    const configuredEmail = session.role === 'admin'
+      ? process.env.HFME_ADMIN_EMAIL : session.role === 'demo' ? process.env.HFME_DEMO_EMAIL : undefined;
+    if (!configuredEmail || session.userId !== `hfme-${session.role}` ||
+        session.email !== configuredEmail.trim().toLowerCase() ||
+        !Number.isFinite(session.exp) || session.exp <= Date.now()) {
       return null;
     }
 
@@ -92,12 +98,12 @@ export function buildSession(user: {
   };
 }
 
-export function getSessionCookieOptions() {
+export function getSessionCookieOptions(httpsRequest = false) {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || '';
   return {
     httpOnly: true,
     sameSite: 'lax' as const,
-    secure: process.env.NODE_ENV === 'production' && appUrl.startsWith('https://'),
+    secure: process.env.NODE_ENV === 'production' && (httpsRequest || appUrl.startsWith('https://')),
     path: '/',
     maxAge: SESSION_TTL_MS / 1000,
   };

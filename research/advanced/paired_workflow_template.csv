@@ -1,0 +1,1 @@
+participant_id,session_id,device_id,scenario_group,window_start_utc,window_end_utc,split,label,technical_score,expected_time,avgTime,retries,idleTime,backNav,dropOffRate

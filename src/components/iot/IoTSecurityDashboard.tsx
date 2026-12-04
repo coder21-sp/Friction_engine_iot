@@ -2,7 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Activity, AlertTriangle, ArrowLeft, ChevronRight, CircleHelp, Clock3, Cpu, Database, Filter, Gauge, LayoutDashboard, LockKeyhole, LogOut, Moon, Sun, RefreshCw, Search, Server, Shield, ShieldAlert, ShieldCheck, Wifi, X, Zap } from 'lucide-react';
+import { DatasetReplay } from "./DatasetReplay";
+import { ModelEvaluation } from "./ModelEvaluation";
+import { HfsTrend } from "./HfsTrend";
+import { WorkflowHfsBreakdown } from "./WorkflowHfsBreakdown";
+import { SECURITY_VIEWS, type SecurityView } from "@/lib/security-views";
+import { Activity, AlertTriangle, ArrowLeft, ChevronRight, Clock3, Cpu, Database, Filter, Gauge, LockKeyhole, LogOut, RefreshCw, Search, Shield, ShieldAlert, ShieldCheck, X, Zap } from 'lucide-react';
 
 type IoTEvent = {
   event_id: string;
@@ -41,12 +46,11 @@ type Snapshot = {
 type SeverityFilter = "all" | "low" | "medium" | "high";
 
 const panel =
-  "rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] shadow-[0_8px_24px_rgba(36,37,34,0.07)]";
-const muted = "text-[#686963]";
+  "rounded-sm border border-[#D4DFEC] bg-[#FFFFFF]";
 const severityStyle: Record<IoTEvent["severity"], string> = {
-  low: "border-[#4F5B45]/30 bg-[#4F5B45]/10 text-[#4F5B45]",
-  medium: "border-[#A47A35]/30 bg-[#A47A35]/10 text-[#A47A35]",
-  high: "border-[#9B3932]/30 bg-[#9B3932]/10 text-[#9B3932]",
+  low: "border-[#176548]/30 bg-[#176548]/10 text-[#176548]",
+  medium: "border-[#825000]/30 bg-[#825000]/10 text-[#825000]",
+  high: "border-[#A52A37]/30 bg-[#A52A37]/10 text-[#A52A37]",
 };
 
 function formatTime(value: string) {
@@ -90,22 +94,22 @@ function ScoreBar({
   color: "cyan" | "violet" | "rose";
 }) {
   const colors = {
-    cyan: "bg-[#8F4937]",
-    violet: "bg-[#596B70]",
-    rose: "bg-[#9B3932]",
+    cyan: "bg-[#0078D4]",
+    violet: "bg-[#6653A1]",
+    rose: "bg-[#A52A37]",
   };
   const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="text-[#686963]">{label}</span>
-        <span className="font-mono font-semibold text-[#242522]">
+        <span className="text-[#4B5F78]">{label}</span>
+        <span className="font-mono font-semibold text-[#192B44]">
           {safeValue.toFixed(safeValue % 1 ? 1 : 0)}
-          <span className="text-[#686963]"> / 100</span>
+          <span className="text-[#4B5F78]"> / 100</span>
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-sm bg-[#E3DFD5]">
+      <div className="h-2 overflow-hidden rounded-sm bg-[#DFE8F3]">
         <div
           className={`h-full rounded-sm transition-all duration-500 ${colors[color]}`}
           style={{ width: `${safeValue}%` }}
@@ -129,48 +133,48 @@ function Metric({
   tone: "cyan" | "rose" | "amber" | "emerald";
 }) {
   const tones = {
-    cyan: "bg-[#8F4937]/10 text-[#8F4937] ring-[#8F4937]/20",
-    rose: "bg-[#9B3932]/10 text-[#9B3932] ring-rose-400/20",
-    amber: "bg-[#A47A35]/10 text-[#A47A35] ring-[#A47A35]/20",
-    emerald: "bg-[#4F5B45]/10 text-[#4F5B45] ring-[#4F5B45]/20",
+    cyan: "bg-[#0078D4]/10 text-[#0078D4] ring-[#0078D4]/20",
+    rose: "bg-[#A52A37]/10 text-[#A52A37] ring-rose-400/20",
+    amber: "bg-[#825000]/10 text-[#825000] ring-[#825000]/20",
+    emerald: "bg-[#176548]/10 text-[#176548] ring-[#176548]/20",
   };
 
   return (
     <div
-      className={`${panel} p-5 transition duration-200  hover:border-[#BDB8AC]`}
+      className={`${panel} p-4 transition duration-200  hover:border-[#9BADBF]`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[#686963]">{title}</p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#242522]">
+          <p className="text-sm font-medium text-[#4B5F78]">{title}</p>
+          <p className="mt-1 text-2xl font-semibold tracking-tight text-[#192B44]">
             {value}
           </p>
         </div>
         <div className={`rounded-sm p-3 ring-1 ${tones[tone]}`}>{icon}</div>
       </div>
-      <p className="mt-3 text-xs text-[#686963]">{detail}</p>
+      <p className="mt-1 text-xs text-[#4B5F78]">{detail}</p>
     </div>
   );
 }
 
-export function IoTSecurityDashboard() {
+export function IoTSecurityDashboard({ view = "overview", canResetEvents = false, demoMode = false }: {
+  view?: SecurityView;
+  canResetEvents?: boolean;
+  demoMode?: boolean;
+}) {
   const [data, setData] = useState<Snapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetNotice, setResetNotice] = useState("");
   const [error, setError] = useState("");
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [query, setQuery] = useState("");
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
-  const [darkMode, setDarkMode] = useState(false);
 
   async function handleSignOut() {
-    try {
-      await fetch('/api/iot/reset', { method: 'POST' });
-    } catch {
-      // Ignore network errors on signout
-    }
     await fetch('/api/auth/logout', { method: 'POST' });
     window.location.href = '/iot-login';
   }
@@ -199,8 +203,14 @@ export function IoTSecurityDashboard() {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    if (view !== "replay" && view !== "models") void refresh();
+  }, [refresh, view]);
+
+  useEffect(() => {
+    if (view !== "live" || refreshing || busy) return;
+    const timer = window.setTimeout(() => void refresh(), 10000);
+    return () => window.clearTimeout(timer);
+  }, [busy, refresh, refreshing, view]);
 
   async function simulate() {
     setBusy(true);
@@ -223,12 +233,39 @@ export function IoTSecurityDashboard() {
     }
   }
 
+  async function resetEvents() {
+    if (!window.confirm("Reset shared IoT event history for all users in this environment? Registered devices will remain.")) {
+      return;
+    }
+
+    setResetting(true);
+    setResetNotice("");
+    setError("");
+    try {
+      const response = await fetch("/api/iot/reset", { method: "POST" });
+      if (response.status === 401) {
+        window.location.href = "/iot-login";
+        return;
+      }
+      if (response.status === 403) throw new Error("Admin access is required to reset IoT events.");
+      if (!response.ok) throw new Error("Could not reset IoT events.");
+      setSelectedEventId(null);
+      setResetNotice("IoT event history reset to the demo baseline.");
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not reset IoT events.");
+    } finally {
+      setResetting(false);
+    }
+  }
+
   const filteredEvents = useMemo(() => {
     const events = data?.events ?? [];
     const needle = query.trim().toLowerCase();
     return events.filter((event) => {
-      const matchesSeverity =
-        severityFilter === "all" || event.severity === severityFilter;
+      const matchesSeverity = severityFilter === "all"
+        ? view !== "threats" || event.severity !== "low"
+        : event.severity === severityFilter;
       const matchesQuery =
         !needle ||
         [
@@ -243,7 +280,7 @@ export function IoTSecurityDashboard() {
           .includes(needle);
       return matchesSeverity && matchesQuery;
     });
-  }, [data?.events, query, severityFilter]);
+  }, [data?.events, query, severityFilter, view]);
 
   const selectedEvent =
     filteredEvents.find((event) => event.event_id === selectedEventId) ??
@@ -259,131 +296,53 @@ export function IoTSecurityDashboard() {
     );
   }, [data?.events]);
 
+  const snapshotView = view !== "replay" && view !== "models";
+  const title = SECURITY_VIEWS.find((item) => item.id === view)?.title;
+
   return (
-    <main
-      data-theme={darkMode ? "dark" : "light"}
-      className="min-h-screen bg-[#DCD7CC] text-[#242522]"
-    >
-      <style>{`
-        main[data-theme="dark"] { background: #171815 !important; color: #F5F3ED !important; color-scheme: dark; }
-        main[data-theme="dark"] [class*="bg-[#DCD7CC]"] { background-color: #20221E !important; }
-        main[data-theme="dark"] [class*="bg-[#EAE6DD]"] { background-color: #292B26 !important; }
-        main[data-theme="dark"] [class*="bg-[#F0EDE5]"] { background-color: #30322C !important; }
-        main[data-theme="dark"] [class*="border-[#D8D3C8]"] { border-color: #484A41 !important; }
-        main[data-theme="dark"] [class*="text-[#242522]"], main[data-theme="dark"] [class*="text-[#34352F]"], main[data-theme="dark"] [class*="text-[#4E4F48]"] { color: #F5F3ED !important; }
-        main[data-theme="dark"] [class*="text-[#686963]"], main[data-theme="dark"] [class*="text-[#817F76]"] { color: #B8B8AC !important; }
-        main[data-theme="dark"] input, main[data-theme="dark"] select { background-color: #20221E !important; color: #F5F3ED !important; border-color: #484A41 !important; }
-        main[data-theme="dark"] input::placeholder { color: #A5A69A !important; }
-        main[data-theme="dark"] header { background-color: rgba(41,43,38,.96) !important; border-color: #484A41 !important; }
-        main[data-theme="dark"] aside { background-color: #22241F !important; border-color: #484A41 !important; }
-        main[data-theme="dark"] table tr, main[data-theme="dark"] [class*="border-b"] { border-color: #484A41 !important; }
-      `}</style>
-      <div className="flex min-h-screen">
-        <aside className="hidden w-64 shrink-0 border-r border-[#D8D3C8] bg-[#EAE6DD] p-5 lg:flex lg:flex-col">
-          <div className="flex items-center gap-3 px-2 py-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#8F4937]/10 text-[#8F4937] ring-1 ring-[#8F4937]/20">
-              <Shield size={22} />
-            </div>
-            <div>
-              <p className="font-semibold tracking-wide text-[#242522]">
-                HFME <span className="text-[#8F4937]">2.0</span>
-              </p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#686963]">
-                Security console
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#817F76]">
-              Workspace
-            </p>
-            <div className="mt-3 flex items-center gap-3 rounded-sm border border-[#8F4937]/35 bg-[#8F4937]/10 px-3 py-3 text-sm font-medium text-[#8F4937]">
-              <LayoutDashboard size={17} /> Security overview
-            </div>
-            <div className="mt-2 flex items-center gap-3 rounded-sm px-3 py-3 text-sm text-[#686963]">
-              <Cpu size={17} /> Device inventory
-            </div>
-            <div className="mt-2 flex items-center gap-3 rounded-sm px-3 py-3 text-sm text-[#686963]">
-              <Activity size={17} /> Event investigation
-            </div>
-            <Link
-              href="/"
-              className="mt-4 flex items-center gap-3 rounded-sm border border-transparent px-3 py-3 text-sm font-medium text-[#686963] transition hover:border-[#D8D3C8] hover:bg-[#DCD7CC] hover:text-[#242522]"
-            >
-              <ArrowLeft size={17} /> Back to Dashboard
+    <div className="min-h-screen bg-white text-foreground">
+      <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b bg-white px-5 py-2 text-[#24364B]">
+        <Link href="/iot-security" className="flex items-center gap-3 font-semibold">
+          <Shield size={21} className="text-primary" aria-hidden="true" /> HFME
+          <span className="border-l border-border pl-3 text-sm font-normal">Security workspace</span>
+        </Link>
+        <button type="button" onClick={() => void handleSignOut()}
+          className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm hover:bg-secondary">
+          <LogOut size={16} aria-hidden="true" /> Sign out
+        </button>
+      </header>
+      <div className="md:grid md:min-h-[calc(100vh-3.5rem)] md:grid-cols-[13rem_minmax(0,1fr)]">
+        <nav aria-label="Security workspace" className="flex flex-wrap gap-1 border-b bg-[#F1F3F6] p-3 md:block md:border-b-0 md:border-r md:py-6">
+          {SECURITY_VIEWS.map(({ id, title: name, href, icon: Icon }) => (
+            <Link key={id} href={href} aria-current={id === view ? "page" : undefined}
+              className={`flex items-center gap-2.5 rounded-sm border-l-2 px-3 py-2.5 text-sm ${id === view ? "border-[#0078D4] bg-white font-semibold text-primary" : "border-transparent text-muted-foreground hover:bg-white"}`}>
+              <Icon size={16} aria-hidden="true" /> {name}
             </Link>
-          </div>
-
-          <div className="mt-auto rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#A47A35]">
-              <CircleHelp size={15} /> Research mode
+          ))}
+          {!demoMode && <Link href="/" className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-primary md:mt-4">
+            <ArrowLeft size={16} aria-hidden="true" /> Workflow workspace
+          </Link>}
+        </nav>
+        <main className="min-w-0 space-y-5 px-4 py-7 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
+            <div>
+              <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+              {snapshotView && <p className="mt-1 text-sm text-muted-foreground">
+                {lastUpdated ? `Snapshot received ${lastUpdated.toLocaleTimeString()}` : "Waiting for a backend snapshot"}
+                {view === "live" && " · Refreshes every 10 seconds"}
+              </p>}
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#686963]">
-              Synthetic events only. This console is a research prototype, not a
-              live SOC.
-            </p>
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-20 border-b border-[#D8D3C8] bg-[#EAE6DD]/95 px-4 py-4  sm:px-7">
-            <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#8F4937]/10 text-[#8F4937] lg:hidden">
-                  <Shield size={21} />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="text-xl font-semibold tracking-tight text-[#242522] sm:text-2xl">
-                      IoT Security Monitoring
-                    </h1>
-                    <span className="rounded-md border border-[#A47A35]/30 bg-[#A47A35]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A47A35]">
-                      Demo environment
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#686963]">
-                    HFME 2.0 / Fixed 70:30 Technical Threat &amp; HFS Risk Correlation
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="mr-2 flex items-center gap-2 text-xs text-[#686963]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-sm bg-[#4F5B45] opacity-30" />
-                    <span className="relative inline-flex h-2 w-2 rounded-sm bg-[#4F5B45]" />
-                  </span>
-                  Local API
-                  {lastUpdated && (
-                    <span className="hidden xl:inline">
-                      · Updated {lastUpdated.toLocaleTimeString()}
-                    </span>
-                  )}
-                </div>
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3.5 py-2.5 text-sm font-medium text-[#34352F] transition hover:border-[#BDB8AC] hover:bg-[#DCD7CC]"
-                >
-                  <ArrowLeft size={15} />
-                  <span>Main Dashboard</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setDarkMode((current) => !current)}
-                  aria-label={
-                    darkMode ? "Switch to light mode" : "Switch to dark mode"
-                  }
-                  aria-pressed={darkMode}
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3.5 py-2.5 text-sm font-medium text-[#34352F] transition hover:border-[#BDB8AC] hover:bg-[#DCD7CC]"
-                >
-                  {darkMode ? <Sun size={15} /> : <Moon size={15} />}
-                  <span>{darkMode ? "Light mode" : "Dark mode"}</span>
-                </button>
+            {snapshotView && <div className="flex flex-wrap gap-2">
+                {view === "overview" && canResetEvents && (
+                  <button type="button" onClick={() => void resetEvents()} disabled={loading || refreshing || busy || resetting}
+                    className="rounded-sm border border-destructive/30 px-3.5 py-2.5 text-sm font-medium text-destructive hover:bg-red-50 disabled:opacity-50">
+                    {resetting ? "Resetting…" : "Reset events"}
+                  </button>
+                )}
                 <button
                   onClick={() => void refresh()}
-                  disabled={refreshing}
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3.5 py-2.5 text-sm font-medium text-[#34352F] transition hover:border-[#BDB8AC] hover:bg-[#DCD7CC] disabled:opacity-50"
+                  disabled={refreshing || resetting}
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-medium text-[#263B55] transition hover:border-[#9BADBF] hover:bg-[#F1F5FA] disabled:opacity-50"
                 >
                   <RefreshCw
                     size={15}
@@ -393,47 +352,23 @@ export function IoTSecurityDashboard() {
                 </button>
                 <button
                   onClick={() => void simulate()}
-                  disabled={busy || refreshing}
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#8F4937] px-3.5 py-2.5 text-sm font-semibold text-[#FBFAF6] transition hover:bg-[#A9634E] disabled:cursor-wait disabled:opacity-50"
+                  disabled={busy || refreshing || resetting}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#0078D4] px-3.5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#114882] disabled:cursor-wait disabled:opacity-50"
                 >
-                  <Zap size={15} className={busy ? "animate-pulse" : ""} />
+                  <Zap size={15} aria-hidden="true" />
                   {busy ? "Generating…" : "Simulate event"}
                 </button>
-                <button
-                  onClick={() => void handleSignOut()}
-                  title="Sign out of IoT Console"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3 py-2.5 text-sm font-medium text-[#9B3932] transition hover:bg-[#9B3932]/10"
-                >
-                  <LogOut size={15} />
-                  <span className="hidden sm:inline">Sign out</span>
-                </button>
-              </div>
-            </div>
-          </header>
 
-          <div className="mx-auto max-w-[1600px] space-y-6 p-4 sm:p-7">
-            {error && (
-              <div
-                role="alert"
-                className="flex items-start gap-3 rounded-sm border border-[#9B3932]/30 bg-[#9B3932]/10 p-4 text-sm text-[#9B3932]"
-              >
-                <AlertTriangle size={18} className="mt-0.5 shrink-0" />
-                <div className="flex-1">{error}</div>
-                <button onClick={() => setError("")} aria-label="Dismiss error">
-                  <X size={16} />
-                </button>
-              </div>
-            )}
-
-            {loading && !data ? (
-              <div
-                className={`${panel} flex items-center gap-3 p-8 text-[#686963]`}
-              >
-                <RefreshCw size={18} className="animate-spin text-[#8F4937]" />
-                Loading prototype telemetry…
-              </div>
-            ) : data ? (
-              <>
+            </div>}
+          </div>
+          {resetNotice && <p role="status" className="text-sm text-muted-foreground">{resetNotice}</p>}
+          {view === "replay" && <DatasetReplay />}
+          {view === "models" && <ModelEvaluation demoMode={demoMode} />}
+          {snapshotView && error && <p role="alert" className="border-l-2 border-destructive bg-red-50 p-3 text-sm text-destructive">{error}</p>}
+          {snapshotView && loading && <p role="status" className="text-sm text-muted-foreground">Loading security data…</p>}
+          {snapshotView && data && (
+            <>
+              {view === "overview" && <>
                 <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                   <Metric
                     title="Registered devices"
@@ -465,56 +400,108 @@ export function IoTSecurityDashboard() {
                   />
                 </section>
 
-                <section className="grid gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">
+
+                <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+                  <HfsTrend events={data.events} />
+                  <section className="min-w-0 overflow-hidden rounded-sm border bg-white" aria-labelledby="recent-iot-events">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-3">
+                      <h2 id="recent-iot-events" className="font-semibold">Recent IoT events</h2>
+                      <Link href="/iot-security/live" className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-sm font-medium text-primary hover:bg-secondary">
+                        View live monitoring <ChevronRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
+                    {data.events.length ? (
+                      <table className="w-full table-fixed text-left text-sm">
+                        <thead className="border-b bg-[#F1F3F6] text-xs text-muted-foreground">
+                          <tr>
+                            <th scope="col" className="px-3 py-2 font-semibold sm:px-4">Event</th>
+                            <th scope="col" className="w-24 px-2 py-2 font-semibold">Severity</th>
+                            <th scope="col" className="w-12 px-2 py-2 text-right font-semibold sm:w-16 sm:pr-4">
+                              <abbr title="Human Friction Score (out of 100)" className="no-underline">HFS</abbr>
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y">
+                          {[...data.events].sort((first, second) => Date.parse(second.timestamp) - Date.parse(first.timestamp))
+                            .slice(0, 3).map((event) => (
+                              <tr key={event.event_id} className="hover:bg-[#F6F9FC]">
+                                <td className="px-3 py-2.5 sm:px-4">
+                                  <p className="break-words font-medium">{event.event_type.replaceAll("_", " ")}</p>
+                                  <time dateTime={event.timestamp} className="text-xs text-muted-foreground">{formatTime(event.timestamp)}</time>
+                                </td>
+                                <td className="px-2 py-2.5"><SeverityBadge severity={event.severity} /></td>
+                                <td className="px-2 py-2.5 text-right font-medium tabular-nums sm:pr-4">{event.human_friction_score}</td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    ) : <p className="p-4 text-sm text-muted-foreground">No IoT events have been recorded yet.</p>}
+                  </section>
+                </div>
+                <p className="text-sm text-muted-foreground">{data.disclaimer}</p>
+              </>}
+              {view === "hfs" && <>
+                <HfsTrend events={data.events} />
+                <section className="rounded-sm border p-4">
+                  <h2 className="font-semibold">How to read these scores</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">IoT snapshots supply HFS as an event input. Combined risk uses 70% technical threat score and 30% HFS. Select an event below to inspect the returned values and reasons.</p>
+                </section>
+                {demoMode
+                  ? <p className="text-sm text-muted-foreground">Workflow score contributions are available in the private workspace.</p>
+                  : <WorkflowHfsBreakdown />}
+              </>}
+              {(view === "live" || view === "threats" || view === "hfs") && (
+                <section className="grid gap-6 2xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">
                   <div className={`${panel} overflow-hidden`}>
-                    <div className="flex flex-col justify-between gap-3 border-b border-[#D8D3C8] p-5 sm:flex-row sm:items-center">
+                    <div className="flex flex-col justify-between gap-3 border-b border-[#D4DFEC] p-4 sm:flex-row sm:items-center">
                       <div>
-                        <h2 className="font-semibold text-[#242522]">
-                          Security event stream
+                        <h2 className="font-semibold text-[#192B44]">
+                          Event log
                         </h2>
-                        <p className={`mt-1 text-xs ${muted}`}>
-                          Inspect synthetic telemetry and risk classifications
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Inspect event sources, scores, and severity.
                         </p>
                       </div>
-                      <span className="inline-flex w-fit items-center gap-2 rounded-sm border border-[#D8D3C8] px-3 py-1.5 text-xs text-[#686963]">
-                        <Activity size={13} className="text-[#8F4937]" />
+                      <span className="inline-flex w-fit items-center gap-2 rounded-sm border border-[#D4DFEC] px-3 py-1.5 text-xs text-[#4B5F78]">
+                        <Activity size={13} className="text-[#0078D4]" />
                         {filteredEvents.length} visible
                       </span>
                     </div>
 
-                    <div className="flex flex-col gap-3 border-b border-[#D8D3C8] p-4 sm:flex-row">
+                    <div className="flex flex-col gap-3 border-b border-[#D4DFEC] p-4 sm:flex-row">
                       <label className="relative flex-1">
                         <Search
                           size={16}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-[#686963]"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B5F78]"
                         />
                         <input
                           value={query}
                           onChange={(e) => setQuery(e.target.value)}
+                          aria-label="Search events"
                           placeholder="Search device, event, reason…"
-                          className="w-full rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] py-2.5 pl-9 pr-3 text-sm text-[#34352F] outline-none placeholder:text-[#817F76] focus:border-[#8F4937]/70"
+                          className="w-full rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] py-2.5 pl-9 pr-3 text-sm text-[#263B55] outline-none placeholder:text-[#526782] focus:border-[#0078D4]/70"
                         />
                       </label>
-                      <label className="flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] px-3">
-                        <Filter size={15} className="text-[#686963]" />
+                      <label className="flex items-center gap-2 rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] px-3">
+                        <Filter size={15} className="text-[#4B5F78]" />
                         <select
                           value={severityFilter}
                           onChange={(e) =>
                             setSeverityFilter(e.target.value as SeverityFilter)
                           }
-                          className="bg-transparent py-2.5 text-sm text-[#242522] outline-none"
+                          className="bg-transparent py-2.5 text-sm text-[#192B44] outline-none"
                           aria-label="Filter by severity"
                         >
-                          <option value="all" className="bg-[#F0EDE5]">
-                            All severity
+                          <option value="all" className="bg-[#F5F8FC]">
+                            {view === "threats" ? "Medium and high" : "All severity"}
                           </option>
-                          <option value="low" className="bg-[#F0EDE5]">
+                          <option value="low" className="bg-[#F5F8FC]">
                             Low
                           </option>
-                          <option value="medium" className="bg-[#F0EDE5]">
+                          <option value="medium" className="bg-[#F5F8FC]">
                             Medium
                           </option>
-                          <option value="high" className="bg-[#F0EDE5]">
+                          <option value="high" className="bg-[#F5F8FC]">
                             High
                           </option>
                         </select>
@@ -523,14 +510,14 @@ export function IoTSecurityDashboard() {
 
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[760px] text-left text-sm">
-                        <thead className="bg-[#EAE6DD] text-[10px] uppercase tracking-[0.15em] text-[#686963]">
+                        <thead className="bg-[#FFFFFF] text-[10px] uppercase tracking-[0.15em] text-[#4B5F78]">
                           <tr>
                             <th className="px-5 py-3 font-semibold">
                               Event / time
                             </th>
                             <th className="px-4 py-3 font-semibold">Device</th>
                             <th className="px-4 py-3 font-semibold">
-                              Severity
+                              Threat severity
                             </th>
                             <th className="px-4 py-3 font-semibold">Threat</th>
                             <th className="px-4 py-3 font-semibold">HFS</th>
@@ -539,49 +526,48 @@ export function IoTSecurityDashboard() {
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#D8D3C8]">
+                        <tbody className="divide-y divide-[#D4DFEC]">
                           {filteredEvents.map((event) => (
                             <tr
                               key={event.event_id}
-                              onClick={() => setSelectedEventId(event.event_id)}
-                              className={`cursor-pointer transition hover:bg-[#8F4937]/[0.04] ${selectedEventId === event.event_id ? "bg-[#8F4937]/[0.07]" : ""}`}
+                              className={`transition hover:bg-[#0078D4]/[0.04] ${selectedEventId === event.event_id ? "bg-[#0078D4]/[0.07]" : ""}`}
                             >
-                              <td className="px-5 py-4">
+                              <td className="px-5 py-2.5">
                                 <div className="flex items-start gap-3">
                                   <div
-                                    className={`mt-0.5 rounded-lg p-2 ${event.severity === "high" ? "bg-[#9B3932]/10 text-[#9B3932]" : event.severity === "medium" ? "bg-[#A47A35]/10 text-[#A47A35]" : "bg-[#4F5B45]/10 text-[#4F5B45]"}`}
+                                    className={`mt-0.5 rounded-sm p-2 ${event.severity === "high" ? "bg-[#A52A37]/10 text-[#A52A37]" : event.severity === "medium" ? "bg-[#825000]/10 text-[#825000]" : "bg-[#176548]/10 text-[#176548]"}`}
                                   >
                                     <Activity size={15} />
                                   </div>
                                   <div>
-                                    <p className="font-medium text-[#34352F]">
+                                    <button type="button" onClick={() => setSelectedEventId(event.event_id)} className="text-left font-medium text-primary hover:underline">
                                       {event.event_type.replaceAll("_", " ")}
-                                    </p>
-                                    <p className="mt-1 text-xs text-[#686963]">
+                                    </button>
+                                    <p className="mt-1 text-xs text-[#4B5F78]">
                                       {formatTime(event.timestamp)}
                                     </p>
                                   </div>
                                 </div>
                               </td>
-                              <td className="px-4 py-4 font-mono text-xs text-[#686963]">
+                              <td className="px-4 py-2.5 font-mono text-xs text-[#4B5F78]">
                                 {event.device_id}
                               </td>
-                              <td className="px-4 py-4">
+                              <td className="px-4 py-2.5">
                                 <SeverityBadge severity={event.severity} />
                               </td>
-                              <td className="px-4 py-4 font-mono text-[#4E4F48]">
+                              <td className="px-4 py-2.5 font-mono text-[#314761]">
                                 {event.technical_threat_score}
                               </td>
-                              <td className="px-4 py-4 font-mono text-[#4E4F48]">
+                              <td className="px-4 py-2.5 font-mono text-[#314761]">
                                 {event.human_friction_score}
                               </td>
-                              <td className="px-5 py-4 text-right">
+                              <td className="px-5 py-2.5 text-right">
                                 <span
-                                  className={`font-mono text-base font-semibold ${event.combined_risk_score >= 60 ? "text-[#9B3932]" : event.combined_risk_score >= 30 ? "text-[#A47A35]" : "text-[#4F5B45]"}`}
+                                  className={`font-mono text-base font-semibold ${event.combined_risk_score >= 60 ? "text-[#A52A37]" : event.combined_risk_score >= 30 ? "text-[#825000]" : "text-[#176548]"}`}
                                 >
                                   {event.combined_risk_score.toFixed(1)}
                                 </span>
-                                <span className="ml-1 text-xs text-[#817F76]">
+                                <span className="ml-1 text-xs text-[#526782]">
                                   /100
                                 </span>
                               </td>
@@ -593,18 +579,18 @@ export function IoTSecurityDashboard() {
                         <div className="p-10 text-center">
                           <Search
                             size={22}
-                            className="mx-auto text-[#817F76]"
+                            className="mx-auto text-[#526782]"
                           />
-                          <p className="mt-3 text-sm text-[#686963]">
+                          <p className="mt-3 text-sm text-[#4B5F78]">
                             No matching events
                           </p>
-                          <p className="mt-1 text-xs text-[#817F76]">
+                          <p className="mt-1 text-xs text-[#526782]">
                             Try another search term or severity filter.
                           </p>
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center justify-between border-t border-[#D8D3C8] px-5 py-3 text-xs text-[#686963]">
+                    <div className="flex items-center justify-between border-t border-[#D4DFEC] px-5 py-3 text-xs text-[#4B5F78]">
                       <span>Showing events returned by the API</span>
                       <span className="flex items-center gap-1.5">
                         <Clock3 size={13} /> Most recent first
@@ -613,31 +599,31 @@ export function IoTSecurityDashboard() {
                   </div>
 
                   <aside className="space-y-6">
-                    <div className={`${panel} p-5`}>
+                    <div className={`${panel} p-4`}>
                       <div className="flex items-center justify-between">
-                        <h2 className="font-semibold text-[#242522]">
+                        <h2 className="font-semibold text-[#192B44]">
                           Alert investigation
                         </h2>
-                        <LockKeyhole size={17} className="text-[#686963]" />
+                        <LockKeyhole size={17} className="text-[#4B5F78]" />
                       </div>
                       {selectedEvent ? (
                         <div className="mt-5 space-y-5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-mono text-xs text-[#686963]">
+                            <span className="font-mono text-xs text-[#4B5F78]">
                               #{selectedEvent.event_id}
                             </span>
                             <SeverityBadge severity={selectedEvent.severity} />
                           </div>
                           <div>
-                            <p className="text-lg font-semibold text-[#242522]">
+                            <p className="text-lg font-semibold text-[#192B44]">
                               {selectedEvent.event_type.replaceAll("_", " ")}
                             </p>
-                            <p className="mt-1 text-xs text-[#686963]">
+                            <p className="mt-1 text-xs text-[#4B5F78]">
                               {selectedEvent.device_id} ·{" "}
                               {formatTime(selectedEvent.timestamp)}
                             </p>
                           </div>
-                          <div className="space-y-4 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] p-4">
+                          <div className="space-y-4 rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] p-4">
                             <ScoreBar
                               label="Technical threat (70% weight)"
                               value={selectedEvent.technical_threat_score}
@@ -653,9 +639,13 @@ export function IoTSecurityDashboard() {
                               value={selectedEvent.combined_risk_score}
                               color="rose"
                             />
+                            <dl className="grid grid-cols-2 gap-3 border-t pt-3 text-xs">
+                              <div><dt>Technical contribution (70%)</dt><dd className="mt-1 font-semibold">{(selectedEvent.technical_threat_score * 0.70).toFixed(2)} points</dd></div>
+                              <div><dt>HFS contribution (30%)</dt><dd className="mt-1 font-semibold">{(selectedEvent.human_friction_score * 0.30).toFixed(2)} points</dd></div>
+                            </dl>
                           </div>
                           <div>
-                            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#686963]">
+                            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#4B5F78]">
                               Triggered reasons
                             </p>
                             <ul className="space-y-2">
@@ -665,26 +655,26 @@ export function IoTSecurityDashboard() {
                               ).map((reason, i) => (
                                 <li
                                   key={`${reason}-${i}`}
-                                  className="flex gap-2 text-sm leading-5 text-[#4E4F48]"
+                                  className="flex gap-2 text-sm leading-5 text-[#314761]"
                                 >
                                   <ChevronRight
                                     size={15}
-                                    className="mt-0.5 shrink-0 text-[#8F4937]"
+                                    className="mt-0.5 shrink-0 text-[#0078D4]"
                                   />
                                   {reason}
                                 </li>
                               ))}
                             </ul>
                           </div>
-                          <div className="rounded-lg border border-[#D8D3C8] bg-[#DCD7CC] p-3">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#686963]">
+                          <div className="rounded-sm border border-[#D4DFEC] bg-[#F1F5FA] p-3">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4B5F78]">
                               Source
                             </p>
-                            <p className="mt-1 text-sm text-[#4E4F48]">
+                            <p className="mt-1 text-sm text-[#314761]">
                               {selectedEvent.source || "Not provided"}
                             </p>
                             {selectedEvent.risk_note && (
-                              <p className="mt-2 text-xs leading-5 text-[#686963]">
+                              <p className="mt-2 text-xs leading-5 text-[#4B5F78]">
                                 {selectedEvent.risk_note}
                               </p>
                             )}
@@ -694,85 +684,46 @@ export function IoTSecurityDashboard() {
                         <div className="py-10 text-center">
                           <ShieldCheck
                             size={28}
-                            className="mx-auto text-[#817F76]"
+                            className="mx-auto text-[#526782]"
                           />
-                          <p className="mt-3 text-sm text-[#4E4F48]">
+                          <p className="mt-3 text-sm text-[#314761]">
                             Select an event to investigate
                           </p>
-                          <p className="mt-1 text-xs text-[#686963]">
+                          <p className="mt-1 text-xs text-[#4B5F78]">
                             Scores and triggered reasons will appear here.
                           </p>
                         </div>
                       )}
                     </div>
 
-                    <div className={`${panel} p-5`}>
-                      <div className="flex items-center gap-2">
-                        <Server size={17} className="text-[#8F4937]" />
-                        <h2 className="font-semibold text-[#242522]">
-                          Device inventory
-                        </h2>
-                      </div>
-                      <p className="mt-1 text-xs text-[#686963]">
-                        Registered prototype devices
-                      </p>
-                      <div className="mt-4 space-y-3">
-                        {data.devices.map((device) => (
-                          <div
-                            key={device.device_id}
-                            className="flex items-start gap-3 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] p-3"
-                          >
-                            <div className="rounded-lg bg-[#8F4937]/10 p-2 text-[#8F4937]">
-                              <Wifi size={16} />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-[#34352F]">
-                                {device.name}
-                              </p>
-                              <p className="mt-1 text-xs text-[#686963]">
-                                {device.device_type} · {device.location}
-                              </p>
-                              <p className="mt-1 font-mono text-[10px] text-[#817F76]">
-                                {device.device_id}
-                              </p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </aside>
                 </section>
-
-                <div className="flex flex-col gap-2 rounded-sm border border-[#A47A35]/30 bg-[#A47A35]/[0.08] p-4 sm:flex-row sm:items-start">
-                  <AlertTriangle
-                    size={17}
-                    className="mt-0.5 shrink-0 text-[#A47A35]"
-                  />
-                  <p className="text-xs leading-5 text-[#775A2D]">
-                    <strong className="text-[#8B6428]">
-                      Research prototype limitation:
-                    </strong>{" "}
-                    {data.disclaimer} Combined risk uses the prototype weighting
-                    of 70% technical threat and 30% HFS. It is not a validated
-                    probability of attack. HFS is a demo input in this version
-                    and is not automatically extracted from live HFME events.
-                  </p>
-                </div>
-              </>
-            ) : (
-              <div className={`${panel} p-8 text-sm text-[#686963]`}>
-                No snapshot data is available. Check that the FastAPI backend is
-                running, then refresh.
-              </div>
-            )}
-
-            <footer className="flex flex-col justify-between gap-2 border-t border-[#D8D3C8] pt-4 text-xs text-[#817F76] sm:flex-row">
-              <span>HFME 2.0 · IoT Security Research Prototype</span>
-              <span>Local development environment · Synthetic telemetry</span>
-            </footer>
-          </div>
-        </div>
+              )}
+              {view === "devices" && (
+                <section className="overflow-x-auto rounded-sm border">
+                  <table className="w-full whitespace-nowrap text-left text-sm">
+                    <thead className="bg-[#F1F3F6]"><tr>
+                      <th scope="col" className="px-4 py-3">Device</th><th scope="col" className="px-4 py-3">Identifier</th>
+                      <th scope="col" className="px-4 py-3">Type</th><th scope="col" className="px-4 py-3">Location</th>
+                    </tr></thead>
+                    <tbody className="divide-y">
+                      {data.devices.map((device) => (
+                        <tr key={device.device_id}>
+                          <td className="px-4 py-2.5 font-medium">{device.name}</td>
+                          <td className="px-4 py-2.5 font-mono text-xs">{device.device_id}</td>
+                          <td className="px-4 py-2.5">{device.device_type}</td>
+                          <td className="px-4 py-2.5">{device.location}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {!data.devices.length && <p className="p-4 text-sm text-muted-foreground">No devices were returned.</p>}
+                </section>
+              )}
+            </>
+          )}
+        </main>
       </div>
-    </main>
+    </div>
   );
 }

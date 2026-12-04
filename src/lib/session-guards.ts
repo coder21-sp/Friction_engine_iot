@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
 
 import { getServerSession } from '@/lib/auth';
@@ -28,4 +29,10 @@ export async function requireAdmin() {
   }
 
   return result;
+}
+
+export async function requirePrivatePage() {
+  const session = await getServerSession();
+  if (!session) redirect('/login');
+  if (session.role !== 'admin') redirect('/iot-security');
 }

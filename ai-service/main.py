@@ -1,4 +1,5 @@
 import asyncio
+import hmac
 import json
 import os
 from contextlib import asynccontextmanager
@@ -49,8 +50,8 @@ app.add_middleware(
 
 
 def require_internal_key(x_hfme_ai_key: Optional[str] = Header(default=None)):
-    expected_key = os.getenv("AI_INTERNAL_API_KEY", "hfme-internal-key")
-    if x_hfme_ai_key != expected_key:
+    expected_key = os.getenv("AI_INTERNAL_API_KEY", "")
+    if not expected_key or not x_hfme_ai_key or not hmac.compare_digest(x_hfme_ai_key.encode(), expected_key.encode()):
         raise HTTPException(status_code=401, detail="Unauthorized AI access.")
 
 
@@ -350,6 +351,22 @@ async def train_friction_predictor(request: TrainingRequest, _: None = Depends(r
         }
     except Exception as error:
         raise HTTPException(status_code=500, detail=str(error))
+
+
+class IoTMLRequest(BaseModel):
+    flow: dict[str, Any]
+    workflow: Optional[dict[str, Any]] = None
+    expected_time: Optional[float] = None
+    workflow_source: Optional[str] = None
+
+
+@app.post("/iot/ml/predict")
+async def predict_iot_ml(request: IoTMLRequest, _: None = Depends(require_internal_key)):
+    from iot_ml import predict
+    try:
+        return await asyncio.to_thread(predict, request.flow, request.workflow, request.expected_time, request.workflow_source)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 if __name__ == "__main__":

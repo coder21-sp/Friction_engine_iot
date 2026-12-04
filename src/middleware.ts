@@ -11,7 +11,6 @@ const PUBLIC_PATH_PREFIXES = [
   '/api/auth/login',
   '/api/auth/logout',
   '/api/auth/session',
-  '/api/iot/reset',
 ];
 
 function isPublicPath(pathname: string) {
@@ -30,6 +29,13 @@ export async function middleware(request: NextRequest) {
   const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
 
   if (session) {
+    const path = request.nextUrl.pathname;
+    if (session.role === 'demo' && path !== '/iot-security' && !path.startsWith('/iot-security/') &&
+        path !== '/api/iot/snapshot' && path !== '/api/iot/simulate') {
+      return path.startsWith('/api/')
+        ? NextResponse.json({ error: 'Admin access required.' }, { status: 403 })
+        : NextResponse.redirect(new URL('/iot-security', request.url));
+    }
     return NextResponse.next();
   }
 

@@ -83,7 +83,7 @@ export function scoreIoTEvent(event: Partial<IoTEvent>): {
   };
 }
 
-export function recordIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
+export function createIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
   const device = IOT_DEVICES.find((d) => d.device_id === payload.device_id) ?? IOT_DEVICES[0];
   const rawEventType = payload.event_type || 'security_telemetry';
 
@@ -99,7 +99,7 @@ export function recordIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
   // Fixed 70:30 technical threat & HFS correlation formula:
   const combinedRisk = Math.round((0.70 * scored.technical_threat_score + 0.30 * hfs) * 100) / 100;
 
-  const event: IoTEvent = {
+  return {
     event_id: payload.event_id || generateId(),
     timestamp: new Date().toISOString(),
     device_id: device.device_id,
@@ -117,6 +117,10 @@ export function recordIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
     risk_note: 'Fixed 70:30 correlation: 70% technical threat score + 30% Human Friction Score (HFS).',
   };
 
+}
+
+export function recordIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
+  const event = createIoTEvent(payload);
   IN_MEMORY_EVENTS.unshift(event);
   if (IN_MEMORY_EVENTS.length > 50) {
     IN_MEMORY_EVENTS.length = 50;
@@ -125,13 +129,13 @@ export function recordIoTEvent(payload: Partial<IoTEvent>): IoTEvent {
   return event;
 }
 
-export function simulateRandomIoTEvent(): IoTEvent {
+export function simulateRandomIoTEvent(persist = recordIoTEvent): IoTEvent {
   const severities: Array<'low' | 'medium' | 'high'> = ['low', 'medium', 'high'];
   const targetSeverity = severities[Math.floor(Math.random() * severities.length)];
   const device = IOT_DEVICES[Math.floor(Math.random() * IOT_DEVICES.length)];
 
   if (targetSeverity === 'low') {
-    return recordIoTEvent({
+    return persist({
       device_id: device.device_id,
       event_type: 'simulated low activity',
       auth_failures: Math.floor(Math.random() * 2),
@@ -144,7 +148,7 @@ export function simulateRandomIoTEvent(): IoTEvent {
 
   if (targetSeverity === 'medium') {
     const isAuth = Math.random() > 0.5;
-    return recordIoTEvent({
+    return persist({
       device_id: device.device_id,
       event_type: 'simulated medium activity',
       auth_failures: isAuth ? 5 + Math.floor(Math.random() * 2) : 1,
@@ -156,7 +160,7 @@ export function simulateRandomIoTEvent(): IoTEvent {
   }
 
   // high
-  return recordIoTEvent({
+  return persist({
     device_id: device.device_id,
     event_type: 'simulated high activity',
     auth_failures: 6 + Math.floor(Math.random() * 5),
@@ -198,17 +202,21 @@ export function getIoTSnapshot() {
     });
   }
 
+  return buildIoTSnapshot(IN_MEMORY_EVENTS);
+}
+
+export function buildIoTSnapshot(events: IoTEvent[]) {
   return {
     prototype_mode: 'resilient_iot_engine',
     correlation_weighting: '70:30 technical/HFS',
     disclaimer: 'Synthetic demo events and transparent rule-based scoring with 70:30 technical/HFS correlation.',
     devices: IOT_DEVICES,
-    events: IN_MEMORY_EVENTS.slice(0, 30),
+    events: events.slice(0, 30),
     summary: {
       device_count: IOT_DEVICES.length,
-      event_count: IN_MEMORY_EVENTS.length,
-      high_severity_count: IN_MEMORY_EVENTS.filter((e) => e.severity === 'high').length,
-      medium_severity_count: IN_MEMORY_EVENTS.filter((e) => e.severity === 'medium').length,
+      event_count: events.length,
+      high_severity_count: events.filter((e) => e.severity === 'high').length,
+      medium_severity_count: events.filter((e) => e.severity === 'medium').length,
     },
   };
 }

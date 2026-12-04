@@ -4,104 +4,43 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --foreground: 216 38% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 216 38% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground antialiased transition-colors duration-300;
-    font-family: "Aptos", "Segoe UI", sans-serif;
-  }
-}
-
-/* Monitoring uses opaque paper surfaces and a single evergreen accent. */
-@layer base {
-  :root {
-    --background: 45 20% 94%;
-    --foreground: 150 10% 13%;
-    --card: 45 25% 98%;
-    --card-foreground: 150 10% 13%;
-    --primary: 150 27% 25%;
+    --popover-foreground: 216 38% 16%;
+    --primary: 212 88% 36%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 13% 89%;
-    --secondary-foreground: 150 10% 13%;
-    --muted: 45 13% 89%;
-    --muted-foreground: 140 5% 35%;
-    --border: 45 10% 76%;
-    --input: 45 10% 76%;
-    --ring: 150 27% 25%;
-    --radius: 0.125rem;
+    --secondary: 215 32% 93%;
+    --secondary-foreground: 216 38% 16%;
+    --muted: 215 32% 93%;
+    --muted-foreground: 215 22% 36%;
+    --accent: 211 83% 94%;
+    --accent-foreground: 212 88% 30%;
+    --destructive: 0 72% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 28% 84%;
+    --input: 215 28% 77%;
+    --ring: 212 88% 36%;
+    --radius: 0.25rem;
   }
 
-  .dark {
-    --background: 150 8% 9%;
-    --foreground: 45 20% 96%;
-    --card: 150 7% 14%;
-    --card-foreground: 45 20% 96%;
-    --primary: 145 32% 74%;
-    --primary-foreground: 150 8% 9%;
-    --secondary: 150 6% 21%;
-    --secondary-foreground: 45 20% 96%;
-    --muted: 150 6% 21%;
-    --muted-foreground: 45 9% 75%;
-    --border: 150 5% 37%;
-    --input: 150 5% 37%;
-    --ring: 145 32% 74%;
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   }
-
-  body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
   h1, h2, h3 { text-wrap: balance; }
   button, input, select, textarea { font: inherit; }
-  button, a, input, select, textarea { outline-offset: 4px; }
-  :focus-visible { outline: 2px solid hsl(var(--ring)); }
-  button:not(:disabled), a { cursor: pointer; }
-  button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+}
+
+@layer components {
+  .console-content h1 { @apply text-3xl font-semibold tracking-tight sm:text-4xl; }
+  .console-content table { font-variant-numeric: tabular-nums; }
 }

@@ -141,3 +141,12 @@ model AIMonitoringConfig {
 
   @@map("ai_monitoring_config")
 }
+
+model DemoIoTEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
+  payload   String
+
+  @@index([createdAt, id])
+  @@map("demo_iot_events")
+}

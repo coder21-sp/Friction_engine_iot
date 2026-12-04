@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 
 import { aiClient } from '@/lib/ai-client';
-import { requireSession } from '@/lib/session-guards';
+import { requireAdmin } from '@/lib/session-guards';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET() {
-  const auth = await requireSession();
+  const auth = await requireAdmin();
   if (auth.response) {
     return auth.response;
   }

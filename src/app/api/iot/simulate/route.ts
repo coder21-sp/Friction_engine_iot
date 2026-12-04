@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { simulateDemoIoTEvent } from '@/lib/demo-iot';
 import { requireSession } from '@/lib/session-guards';
 import { simulateRandomIoTEvent } from '@/lib/iot-engine';
 
@@ -8,6 +9,14 @@ export const runtime = 'nodejs';
 export async function POST() {
   const auth = await requireSession();
   if (auth.response) return auth.response;
+  if (auth.session.role === 'demo') {
+    try {
+      return NextResponse.json(await simulateDemoIoTEvent());
+    } catch (error) {
+      console.error('Demo IoT store unavailable:', error);
+      return NextResponse.json({ error: 'Demo event storage is unavailable.' }, { status: 503 });
+    }
+  }
 
   const rawBase = process.env.AI_SERVICE_URL;
   if (rawBase) {
@@ -15,7 +24,7 @@ export async function POST() {
     try {
       const response = await fetch(`${base}/iot/simulate-suspicious`, {
         method: 'POST',
-        headers: { 'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || 'hfme-internal-key' },
+        headers: { 'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || '' },
         cache: 'no-store',
         signal: AbortSignal.timeout(4000),
       });

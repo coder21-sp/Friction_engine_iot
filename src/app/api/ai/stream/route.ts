@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 
 import { aiClient } from '@/lib/ai-client';
-import { requireSession } from '@/lib/session-guards';
+import { requireAdmin } from '@/lib/session-guards';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET(request: Request) {
-  const auth = await requireSession();
+  const auth = await requireAdmin();
   if (auth.response) {
     return auth.response;
   }
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   try {
     const response = await fetch(aiClient.getStreamUrl(), {
       headers: {
-        'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || 'hfme-internal-key',
+        'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || '',
       },
       cache: 'no-store',
       signal: request.signal,
