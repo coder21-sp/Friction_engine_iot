@@ -56,30 +56,17 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-6xl items-center px-4 py-12 sm:px-6 lg:px-8">
+      <header className="bg-[#24364B] px-6 py-4 font-semibold text-white">HFME <span className="ml-2 border-l border-white/30 pl-3 text-sm font-normal">Workflow workspace</span></header>
+      <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-6xl items-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid w-full gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <section className="space-y-8">
             <div className="space-y-4">
               <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-                Understand where work gets stuck.
+                Workflow monitoring
               </h1>
               <p className="max-w-2xl text-lg text-muted-foreground">
                 Review workflow activity, investigate delays, and manage monitoring settings.
               </p>
-            </div>
-            <div className="grid gap-4">
-              {[
-                'Live behavioral events and friction shifts every second',
-                'Streaming anomaly detection, prediction, and explainability',
-                'Protected admin controls for retraining and sensitivity tuning',
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-sm border border-border bg-secondary p-4 text-sm text-muted-foreground "
-                >
-                  {item}
-                </div>
-              ))}
             </div>
           </section>
 
@@ -90,7 +77,7 @@ export default function LoginPage() {
               </div>
               <div>
                 <p className="text-sm uppercase tracking-wider text-primary">Secure Access</p>
-                <h2 className="text-2xl font-semibold">HFME Control Plane</h2>
+                <h2 className="text-2xl font-semibold">Sign in to HFME</h2>
               </div>
             </div>
 

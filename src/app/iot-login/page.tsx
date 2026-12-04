@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Cpu, Eye, EyeOff, Lock, Mail, Moon, Radio, Server, Shield, ShieldAlert, Sun, Wifi } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Cpu, Eye, EyeOff, Lock, Mail, Radio, Server, Shield, ShieldAlert, Wifi } from 'lucide-react';
 
 function IoTLoginForm() {
   const router = useRouter();
@@ -13,7 +13,6 @@ function IoTLoginForm() {
   const [password, setPassword] = useState('hfme_admin_2024');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const [darkMode, setDarkMode] = useState(false);
   const autoTriggered = useRef(false);
 
   const nextUrl = searchParams.get('next') || '/iot-security';
@@ -59,51 +58,31 @@ function IoTLoginForm() {
 
   return (
     <main
-      data-theme={darkMode ? 'dark' : 'light'}
-      className="min-h-screen bg-[#DCD7CC] text-[#242522] transition-colors"
+      className="min-h-screen bg-[#F1F5FA] text-[#192B44] transition-colors"
     >
-      <style>{`
-        main[data-theme="dark"] { background: #171815 !important; color: #F5F3ED !important; color-scheme: dark; }
-        main[data-theme="dark"] [class*="bg-[#DCD7CC]"] { background-color: #20221E !important; }
-        main[data-theme="dark"] [class*="bg-[#EAE6DD]"] { background-color: #292B26 !important; }
-        main[data-theme="dark"] [class*="bg-[#F0EDE5]"] { background-color: #30322C !important; }
-        main[data-theme="dark"] [class*="border-[#D8D3C8]"] { border-color: #484A41 !important; }
-        main[data-theme="dark"] [class*="text-[#242522]"], main[data-theme="dark"] [class*="text-[#34352F]"], main[data-theme="dark"] [class*="text-[#4E4F48]"] { color: #F5F3ED !important; }
-        main[data-theme="dark"] [class*="text-[#686963]"], main[data-theme="dark"] [class*="text-[#817F76]"] { color: #B8B8AC !important; }
-        main[data-theme="dark"] input { background-color: #20221E !important; color: #F5F3ED !important; border-color: #484A41 !important; }
-        main[data-theme="dark"] input::placeholder { color: #A5A69A !important; }
-      `}</style>
 
       {/* Top bar */}
-      <header className="border-b border-[#D8D3C8] bg-[#EAE6DD]/95 px-6 py-4 ">
+      <header className="border-b border-[#D4DFEC] bg-[#24364B] text-white px-6 py-4 ">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#8F4937]/10 text-[#8F4937] ring-1 ring-[#8F4937]/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#0078D4]/10 text-[#0078D4] ring-1 ring-[#0078D4]/20">
               <Shield size={22} />
             </div>
             <div>
-              <p className="font-semibold tracking-wide text-[#242522]">
-                HFME <span className="text-[#8F4937]">2.0</span>
+              <p className="font-semibold tracking-wide text-white">
+                HFME <span className="text-[#0078D4]">2.0</span>
               </p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#686963]">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-blue-100">
                 IoT Security Operations Console
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setDarkMode((prev) => !prev)}
-              aria-label="Toggle theme"
-              className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3.5 py-2 text-xs font-medium text-[#34352F] transition hover:bg-[#DCD7CC]"
-            >
-              {darkMode ? <Sun size={14} /> : <Moon size={14} />}
-              <span>{darkMode ? 'Light' : 'Dark'}</span>
-            </button>
+
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] px-3.5 py-2 text-xs font-medium text-[#34352F] transition hover:bg-[#DCD7CC]"
+              className="inline-flex items-center gap-2 rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-medium text-[#263B55] transition hover:bg-[#F1F5FA]"
             >
               <ArrowLeft size={14} />
               <span>Main App Login</span>
@@ -117,16 +96,16 @@ function IoTLoginForm() {
         <div className="grid w-full gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Left Info Panel */}
           <section className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-sm border border-[#8F4937]/30 bg-[#8F4937]/10 px-3.5 py-1.5 text-xs font-semibold text-[#8F4937]">
-              <Radio size={14} className="animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-sm border border-[#0078D4]/30 bg-[#0078D4]/10 px-3.5 py-1.5 text-xs font-semibold text-[#0078D4]">
+              <Radio size={14} aria-hidden="true" />
               RESTRICTED ACCESS · SOC TELEMETRY NODE
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl font-bold tracking-tight text-[#242522] sm:text-5xl">
+              <h1 className="text-3xl font-bold tracking-tight text-[#192B44] sm:text-5xl">
                 IoT Threat Intelligence & Security Console
               </h1>
-              <p className="text-base text-[#686963]">
+              <p className="text-base text-[#4B5F78]">
                 Authenticate with administrative credentials to access live IoT telemetry, device
                 fleet triage, behavioral friction correlation, and synthetic threat injection.
               </p>
@@ -134,72 +113,72 @@ function IoTLoginForm() {
 
             {/* Monitored fleet cards */}
             <div className="space-y-3 pt-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#817F76]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#526782]">
                 Connected Hardware Nodes
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] p-3.5 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8F4937]">
+                <div className="rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] p-3.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0078D4]">
                     <Cpu size={15} /> iot-cam-01
                   </div>
-                  <p className="mt-1 text-xs text-[#686963]">Campus IP Camera</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#4F5B45]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[#4F5B45]" /> Lab A · Active
+                  <p className="mt-1 text-xs text-[#4B5F78]">Campus IP Camera</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#176548]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[#176548]" /> Lab A
                   </span>
                 </div>
 
-                <div className="rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] p-3.5 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8F4937]">
+                <div className="rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] p-3.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0078D4]">
                     <Wifi size={15} /> iot-sensor-02
                   </div>
-                  <p className="mt-1 text-xs text-[#686963]">Environmental Sensor</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#4F5B45]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[#4F5B45]" /> Lab A · Active
+                  <p className="mt-1 text-xs text-[#4B5F78]">Environmental Sensor</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#176548]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[#176548]" /> Lab A
                   </span>
                 </div>
 
-                <div className="rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] p-3.5 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8F4937]">
+                <div className="rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] p-3.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0078D4]">
                     <Server size={15} /> iot-lock-03
                   </div>
-                  <p className="mt-1 text-xs text-[#686963]">Smart Door Lock</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#4F5B45]">
-                    <span className="h-1.5 w-1.5 rounded-sm bg-[#4F5B45]" /> Main Gate · Active
+                  <p className="mt-1 text-xs text-[#4B5F78]">Smart Door Lock</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[#176548]">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-[#176548]" /> Main Gate
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-sm border border-[#D8D3C8] bg-[#EAE6DD]/70 p-4 text-xs text-[#686963]">
-              <span className="font-semibold text-[#8F4937]">Research Prototype:</span> Real-time
+            <div className="rounded-sm border border-[#D4DFEC] bg-[#FFFFFF]/70 p-4 text-xs text-[#4B5F78]">
+              <span className="font-semibold text-[#0078D4]">Research Prototype:</span> Real-time
               correlation between technical telemetry (packet bursts, auth failures) and Human
               Friction Scores (HFS).
             </div>
           </section>
 
           {/* Right Login Form */}
-          <section className="rounded-sm border border-[#D8D3C8] bg-[#EAE6DD] p-8 shadow-[0_12px_32px_rgba(36,37,34,0.08)]">
+          <section className="rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] p-8 shadow-[0_12px_32px_rgba(36,37,34,0.08)]">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-[#8F4937] text-foreground shadow-md shadow-[#8F4937]/20">
+              <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-[#0078D4] text-white shadow-md shadow-[#0078D4]/20">
                 <ShieldAlert size={24} />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#8F4937] font-bold">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#0078D4] font-bold">
                   Operator Login
                 </p>
-                <h2 className="text-xl font-bold text-[#242522]">Sign in to IoT Console</h2>
+                <h2 className="text-xl font-bold text-[#192B44]">Sign in to IoT Console</h2>
               </div>
             </div>
 
             <form className="space-y-4" onSubmit={handleSubmit}>
               <label className="block space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#686963]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5F78]">
                   Security Officer Email
                 </span>
-                <div className="flex items-center gap-3 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] px-4 py-3">
-                  <Mail className="h-4 w-4 text-[#817F76]" />
+                <div className="flex items-center gap-3 rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] px-4 py-3">
+                  <Mail className="h-4 w-4 text-[#526782]" />
                   <input
-                    className="w-full bg-transparent text-sm text-[#242522] outline-none placeholder:text-[#A5A69A]"
+                    className="w-full bg-transparent text-sm text-[#192B44] outline-none placeholder:text-[#667D98]"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="admin@hfme.io"
@@ -211,13 +190,13 @@ function IoTLoginForm() {
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#686963]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5F78]">
                   Access Password
                 </span>
-                <div className="flex items-center gap-3 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] px-4 py-3">
-                  <Lock className="h-4 w-4 text-[#817F76]" />
+                <div className="flex items-center gap-3 rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] px-4 py-3">
+                  <Lock className="h-4 w-4 text-[#526782]" />
                   <input
-                    className="w-full bg-transparent text-sm text-[#242522] outline-none placeholder:text-[#A5A69A]"
+                    className="w-full bg-transparent text-sm text-[#192B44] outline-none placeholder:text-[#667D98]"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="hfme_admin_2024"
@@ -228,7 +207,7 @@ function IoTLoginForm() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="text-[#817F76] hover:text-[#242522]"
+                    className="text-[#526782] hover:text-[#192B44]"
                     aria-label="Toggle password visibility"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -237,13 +216,13 @@ function IoTLoginForm() {
               </label>
 
               {error && (
-                <div className="rounded-sm border border-[#9B3932]/30 bg-[#9B3932]/10 px-4 py-3 text-xs font-medium text-[#9B3932]">
+                <div className="rounded-sm border border-[#A52A37]/30 bg-[#A52A37]/10 px-4 py-3 text-xs font-medium text-[#A52A37]">
                   {error}
                 </div>
               )}
 
               <button
-                className="w-full rounded-sm bg-[#8F4937] px-4 py-3.5 text-sm font-semibold text-foreground shadow-md shadow-[#8F4937]/25 transition hover:bg-[#A9634E] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-sm bg-[#0078D4] px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#0078D4]/25 transition hover:bg-[#114882] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 type="submit"
                 disabled={isPending}
               >
@@ -251,13 +230,13 @@ function IoTLoginForm() {
               </button>
             </form>
 
-            <div className="mt-6 rounded-sm border border-[#D8D3C8] bg-[#F0EDE5] p-3.5 text-xs text-[#686963]">
-              <div className="flex items-center gap-2 font-semibold text-[#4F5B45]">
+            <div className="mt-6 rounded-sm border border-[#D4DFEC] bg-[#F5F8FC] p-3.5 text-xs text-[#4B5F78]">
+              <div className="flex items-center gap-2 font-semibold text-[#176548]">
                 <CheckCircle2 size={15} /> Demo Credentials Ready
               </div>
               <p className="mt-1">
-                Default operator credentials (<code className="font-mono text-[#8F4937]">admin@hfme.io</code> /{' '}
-                <code className="font-mono text-[#8F4937]">hfme_admin_2024</code>) are pre-filled.
+                Default operator credentials (<code className="font-mono text-[#0078D4]">admin@hfme.io</code> /{' '}
+                <code className="font-mono text-[#0078D4]">hfme_admin_2024</code>) are pre-filled.
               </p>
             </div>
           </section>
@@ -271,7 +250,7 @@ export default function IoTLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#DCD7CC] text-sm text-[#686963]">
+        <div className="flex min-h-screen items-center justify-center bg-[#F1F5FA] text-sm text-[#4B5F78]">
           Loading IoT Security Login...
         </div>
       }
