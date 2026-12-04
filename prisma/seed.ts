@@ -129,16 +129,15 @@ async function main() {
   await prisma.user.deleteMany();
   await prisma.aIMonitoringConfig.deleteMany();
 
-  // Create admin user
-  const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'hfme_admin_2024', 10);
-  await prisma.user.create({
-    data: {
-      name: 'Admin User',
-      email: process.env.ADMIN_EMAIL || 'admin@hfme.io',
-      passwordHash,
-      role: 'admin',
-    },
-  });
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const suppliedHash = process.env.ADMIN_PASSWORD_HASH;
+  const suppliedPassword = process.env.ADMIN_PASSWORD;
+  if (adminEmail && (suppliedHash || suppliedPassword)) {
+    const passwordHash = suppliedHash || await bcrypt.hash(suppliedPassword!, 12);
+    await prisma.user.create({
+      data: { name: 'Admin User', email: adminEmail, passwordHash, role: 'admin' },
+    });
+  }
 
   // Create AI monitoring config
   await prisma.aIMonitoringConfig.create({
@@ -491,9 +490,7 @@ async function main() {
 
   console.log('Seed completed successfully! Generated 320 sessions across 3 workflows.');
   console.log('Wrote realtime runtime map to data/live-runtime.json');
-  console.log('\nDefault credentials:');
-  console.log('Email:', process.env.ADMIN_EMAIL || 'admin@hfme.io');
-  console.log('Password:', process.env.ADMIN_PASSWORD || 'hfme_admin_2024');
+
 }
 
 main()

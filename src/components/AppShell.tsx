@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useTransition } from 'react';
 import { Activity, LayoutDashboard, LogOut, Settings, Shield, Workflow } from 'lucide-react';
 
@@ -25,14 +25,12 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   function signOut() {
     startTransition(async () => {
       await fetch('/api/auth/logout', { method: 'POST' });
-      router.push('/login');
-      router.refresh();
+      window.location.assign('/login');
     });
   }
 

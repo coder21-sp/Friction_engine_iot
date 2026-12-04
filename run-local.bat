@@ -27,5 +27,5 @@ echo - Main Dashboard:     http://localhost:3000
 echo - Workflows:          http://localhost:3000/workflows
 echo - Admin Console:      http://localhost:3000/admin
 echo - AI API and Docs:    http://localhost:8000/docs
-echo - Default Admin:      admin@hfme.io / hfme_admin_2024
+echo - Sign in with the credentials configured before seeding.
 echo ===================================================

@@ -126,12 +126,11 @@ Compose env defaults:
 - `AI_INTERNAL_API_KEY=hfme-internal-key`
 - `AUTH_SECRET=hfme-local-auth-secret`
 
-## Default Login
+## Sign in
 
-```text
-Email: admin@hfme.io
-Password: hfme_admin_2024
-```
+Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` in the local environment before seeding.
+For a Docker deployment, provide `ADMIN_EMAIL` and a bcrypt `ADMIN_PASSWORD_HASH` as build arguments.
+The seed creates an administrator only when explicit credentials are supplied.
 
 ## Key Routes
 

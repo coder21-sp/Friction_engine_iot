@@ -17,6 +17,8 @@ COPY . .
 # Generate Prisma Client
 RUN npx prisma generate
 RUN DATABASE_URL="file:./dev.db" npm run db:push
+ARG ADMIN_EMAIL
+ARG ADMIN_PASSWORD_HASH
 RUN DATABASE_URL="file:./dev.db" npm run db:seed
 
 # Build Next.js app

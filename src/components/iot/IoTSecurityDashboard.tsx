@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { DatasetReplay } from "./DatasetReplay";
+import { DatasetLabelDistribution, DatasetReplay } from "./DatasetReplay";
 import { ModelEvaluation } from "./ModelEvaluation";
 import { HfsTrend } from "./HfsTrend";
+import { WorkflowHfsBreakdown } from "./WorkflowHfsBreakdown";
 import { SECURITY_VIEWS, type SecurityView } from "@/lib/security-views";
 import { Activity, AlertTriangle, ArrowLeft, ChevronRight, Clock3, Cpu, Database, Filter, Gauge, LockKeyhole, LogOut, RefreshCw, Search, Shield, ShieldAlert, ShieldCheck, X, Zap } from 'lucide-react';
 
@@ -140,18 +141,18 @@ function Metric({
 
   return (
     <div
-      className={`${panel} p-5 transition duration-200  hover:border-[#9BADBF]`}
+      className={`${panel} p-4 transition duration-200  hover:border-[#9BADBF]`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-[#4B5F78]">{title}</p>
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#192B44]">
+          <p className="mt-1 text-2xl font-semibold tracking-tight text-[#192B44]">
             {value}
           </p>
         </div>
         <div className={`rounded-sm p-3 ring-1 ${tones[tone]}`}>{icon}</div>
       </div>
-      <p className="mt-3 text-xs text-[#4B5F78]">{detail}</p>
+      <p className="mt-1 text-xs text-[#4B5F78]">{detail}</p>
     </div>
   );
 }
@@ -366,41 +367,24 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
                 </section>
 
 
-                <HfsTrend events={data.events} />
-                <section className="rounded-sm border p-5">
-                  <h2 className="font-semibold">Threat severity distribution</h2>
-                  <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
-                    {(["low", "medium", "high"] as const).map((severity) => (
-                      <div key={severity} className="flex items-center justify-between rounded-sm border px-3 py-2">
-                        <dt><SeverityBadge severity={severity} /></dt>
-                        <dd className="font-semibold tabular-nums">{data.events.filter((event) => event.severity === severity).length}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-3 text-xs text-muted-foreground">Counts reflect the current event snapshot. Labeled attack distribution is available in Dataset Replay.</p>
-                </section>
+                <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                  <HfsTrend events={data.events} />
+                  <DatasetLabelDistribution />
+                </div>
                 <p className="text-sm text-muted-foreground">{data.disclaimer}</p>
               </>}
               {view === "hfs" && <>
                 <HfsTrend events={data.events} />
-                <section className="rounded-sm border p-5">
+                <section className="rounded-sm border p-4">
                   <h2 className="font-semibold">How to read these scores</h2>
                   <p className="mt-2 text-sm text-muted-foreground">IoT snapshots supply HFS as an event input. Combined risk uses 70% technical threat score and 30% HFS. Select an event below to inspect the returned values and reasons.</p>
-                  <h3 className="mt-4 text-sm font-semibold">Workflow HFS calculation</h3>
-                  <dl className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
-                    <div><dt className="text-muted-foreground">Time overrun</dt><dd>25%</dd></div>
-                    <div><dt className="text-muted-foreground">Retries</dt><dd>20%</dd></div>
-                    <div><dt className="text-muted-foreground">Idle time</dt><dd>20%</dd></div>
-                    <div><dt className="text-muted-foreground">Back navigation</dt><dd>15%</dd></div>
-                    <div><dt className="text-muted-foreground">Drop-off rate</dt><dd>20%</dd></div>
-                  </dl>
-                  <p className="mt-3 text-sm text-muted-foreground">The workflow engine applies these weights to normalized inputs and caps the sum at 1. IoT events do not include those workflow inputs.</p>
                 </section>
+                <WorkflowHfsBreakdown />
               </>}
               {(view === "live" || view === "threats" || view === "hfs") && (
                 <section className="grid gap-6 2xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">
                   <div className={`${panel} overflow-hidden`}>
-                    <div className="flex flex-col justify-between gap-3 border-b border-[#D4DFEC] p-5 sm:flex-row sm:items-center">
+                    <div className="flex flex-col justify-between gap-3 border-b border-[#D4DFEC] p-4 sm:flex-row sm:items-center">
                       <div>
                         <h2 className="font-semibold text-[#192B44]">
                           Event log
@@ -546,7 +530,7 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
                   </div>
 
                   <aside className="space-y-6">
-                    <div className={`${panel} p-5`}>
+                    <div className={`${panel} p-4`}>
                       <div className="flex items-center justify-between">
                         <h2 className="font-semibold text-[#192B44]">
                           Alert investigation
@@ -586,6 +570,10 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
                               value={selectedEvent.combined_risk_score}
                               color="rose"
                             />
+                            <dl className="grid grid-cols-2 gap-3 border-t pt-3 text-xs">
+                              <div><dt>Technical contribution (70%)</dt><dd className="mt-1 font-semibold">{(selectedEvent.technical_threat_score * 0.70).toFixed(2)} points</dd></div>
+                              <div><dt>HFS contribution (30%)</dt><dd className="mt-1 font-semibold">{(selectedEvent.human_friction_score * 0.30).toFixed(2)} points</dd></div>
+                            </dl>
                           </div>
                           <div>
                             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#4B5F78]">

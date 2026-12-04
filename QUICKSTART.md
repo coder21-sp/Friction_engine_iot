@@ -66,11 +66,11 @@ npm run dev
 🌐 **Web Dashboard**: http://localhost:3000  
 🤖 **AI API Docs**: http://localhost:8000/docs  
 
-### Default Login
-```
-Email: admin@hfme.io
-Password: hfme_admin_2024
-```
+### Sign in
+
+Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` in the local environment before seeding.
+For a Docker deployment, provide `ADMIN_EMAIL` and a bcrypt `ADMIN_PASSWORD_HASH` as build arguments.
+The seed creates an administrator only when explicit credentials are supplied.
 
 ---
 
