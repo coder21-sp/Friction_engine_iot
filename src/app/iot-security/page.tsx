@@ -10,5 +10,5 @@ export default async function IoTSecurityPage() {
     redirect('/iot-login');
   }
 
-  return <IoTSecurityDashboard />;
+  return <IoTSecurityDashboard canResetEvents={session.role === 'admin'} />;
 }

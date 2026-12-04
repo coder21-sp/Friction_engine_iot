@@ -157,11 +157,16 @@ function Metric({
   );
 }
 
-export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityView }) {
+export function IoTSecurityDashboard({ view = "overview", canResetEvents = false }: {
+  view?: SecurityView;
+  canResetEvents?: boolean;
+}) {
   const [data, setData] = useState<Snapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetNotice, setResetNotice] = useState("");
   const [error, setError] = useState("");
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [query, setQuery] = useState("");
@@ -224,6 +229,32 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
       setError(e instanceof Error ? e.message : "Simulation failed");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function resetEvents() {
+    if (!window.confirm("Reset shared IoT event history for all users in this environment? Registered devices will remain.")) {
+      return;
+    }
+
+    setResetting(true);
+    setResetNotice("");
+    setError("");
+    try {
+      const response = await fetch("/api/iot/reset", { method: "POST" });
+      if (response.status === 401) {
+        window.location.href = "/iot-login";
+        return;
+      }
+      if (response.status === 403) throw new Error("Admin access is required to reset IoT events.");
+      if (!response.ok) throw new Error("Could not reset IoT events.");
+      setSelectedEventId(null);
+      setResetNotice("IoT event history reset to the demo baseline.");
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not reset IoT events.");
+    } finally {
+      setResetting(false);
     }
   }
 
@@ -301,9 +332,15 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
               </p>}
             </div>
             {snapshotView && <div className="flex flex-wrap gap-2">
+                {view === "overview" && canResetEvents && (
+                  <button type="button" onClick={() => void resetEvents()} disabled={loading || refreshing || busy || resetting}
+                    className="rounded-sm border border-destructive/30 px-3.5 py-2.5 text-sm font-medium text-destructive hover:bg-red-50 disabled:opacity-50">
+                    {resetting ? "Resetting…" : "Reset events"}
+                  </button>
+                )}
                 <button
                   onClick={() => void refresh()}
-                  disabled={refreshing}
+                  disabled={refreshing || resetting}
                   className="inline-flex items-center gap-2 rounded-sm border border-[#D4DFEC] bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-medium text-[#263B55] transition hover:border-[#9BADBF] hover:bg-[#F1F5FA] disabled:opacity-50"
                 >
                   <RefreshCw
@@ -314,7 +351,7 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
                 </button>
                 <button
                   onClick={() => void simulate()}
-                  disabled={busy || refreshing}
+                  disabled={busy || refreshing || resetting}
                   className="inline-flex items-center gap-2 rounded-sm bg-[#0078D4] px-3.5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#114882] disabled:cursor-wait disabled:opacity-50"
                 >
                   <Zap size={15} aria-hidden="true" />
@@ -323,6 +360,7 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
 
             </div>}
           </div>
+          {resetNotice && <p role="status" className="text-sm text-muted-foreground">{resetNotice}</p>}
           {view === "replay" && <DatasetReplay />}
           {view === "models" && <ModelEvaluation />}
           {snapshotView && error && <p role="alert" className="border-l-2 border-destructive bg-red-50 p-3 text-sm text-destructive">{error}</p>}
