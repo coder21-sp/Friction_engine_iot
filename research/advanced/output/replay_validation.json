@@ -1,0 +1,17 @@
+{
+  "sample": 200,
+  "captures": [
+    "21",
+    "34",
+    "44"
+  ],
+  "sampling": "100 benign and 100 attack, seed 42; not full holdout metrics",
+  "counts": {
+    "tp": 99,
+    "tn": 70,
+    "fp": 30,
+    "fn": 1
+  },
+  "accuracy": 0.845,
+  "hfs": "not measured; simulated fixed workflow only for the separate demo file"
+}
