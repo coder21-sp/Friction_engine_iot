@@ -5,9 +5,14 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, Eye, EyeOff, Shield } from 'lucide-react';
 
+const demoEmail = process.env.NEXT_PUBLIC_DEMO_EMAIL;
+const demoPassword = process.env.NEXT_PUBLIC_DEMO_PASSWORD;
+
 export function SignIn({ security = false }: { security?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -61,6 +66,25 @@ export function SignIn({ security = false }: { security?: boolean }) {
                 ? 'Review IoT events, investigate threats, and replay labeled datasets.'
                 : 'Monitor workflow friction and review live analysis.'}
             </p>
+            {demoEmail && demoPassword && (
+              <div className="mt-5 border-t border-[#CBD8E7] pt-4 md:mt-8">
+                <h2 className="text-sm font-semibold text-[#24364B]">Demo account</h2>
+                <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+                  <dt className="text-muted-foreground">Email</dt>
+                  <dd className="break-all"><code>{demoEmail}</code></dd>
+                  <dt className="text-muted-foreground">Password</dt>
+                  <dd className="break-all"><code>{demoPassword}</code></dd>
+                </dl>
+                <button type="button" disabled={pending} onClick={() => {
+                  setEmail(demoEmail);
+                  setPassword(demoPassword);
+                  setShowPassword(false);
+                  setError('');
+                }} className="mt-3 rounded-sm border border-[#A8BDD7] bg-white px-3 py-2 text-sm font-medium text-primary hover:bg-accent disabled:opacity-60">
+                  Fill demo credentials
+                </button>
+              </div>
+            )}
           </div>
           <div className="px-6 py-7 sm:px-9 md:px-10 md:py-11">
             <h1 id="signin-title" className="mb-6 text-2xl font-semibold leading-tight">Sign in</h1>
@@ -68,13 +92,15 @@ export function SignIn({ security = false }: { security?: boolean }) {
               <label className="block text-sm font-medium">
                 Email
                 <input name="email" type="email" required autoComplete="username"
+                  value={email} onChange={(event) => setEmail(event.target.value)}
                   className="mt-1 block min-h-11 w-full rounded-sm border border-input px-3 py-2.5 text-sm" />
               </label>
               <div>
                 <label htmlFor="signin-password" className="block text-sm font-medium">Password</label>
                 <div className="relative mt-1">
                   <input id="signin-password" name="password" type={showPassword ? 'text' : 'password'}
-                    required autoComplete="current-password" className="block min-h-11 w-full rounded-sm border border-input py-2.5 pl-3 pr-12 text-sm" />
+                    required autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)}
+                    className="block min-h-11 w-full rounded-sm border border-input py-2.5 pl-3 pr-12 text-sm" />
                   <button type="button" onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'} aria-controls="signin-password"
                     className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-sm text-muted-foreground hover:bg-secondary focus-visible:-outline-offset-2">

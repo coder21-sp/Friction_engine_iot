@@ -21,6 +21,10 @@ ARG ADMIN_EMAIL
 ARG ADMIN_PASSWORD_HASH
 RUN DATABASE_URL="file:./dev.db" npm run db:seed
 
+# Optional public credentials for an isolated demo deployment.
+ARG NEXT_PUBLIC_DEMO_EMAIL
+ARG NEXT_PUBLIC_DEMO_PASSWORD
+
 # Build Next.js app
 RUN npm run build
 
