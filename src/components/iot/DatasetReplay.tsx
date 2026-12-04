@@ -11,45 +11,6 @@ const control = 'inline-flex items-center gap-2 rounded-sm border px-3 py-2 text
 const input = 'mt-1 block w-full rounded-sm border bg-white px-2 py-1.5 text-sm';
 const PAGE_SIZE = 25;
 
-export function DatasetLabelDistribution() {
-  const { selected } = useReplayCatalog();
-  const attackEvents = selected?.events.filter((event) => event.label === 'attack') ?? [];
-  const attacks = attackEvents.length;
-  const categories = new Map<string, number>();
-  for (const event of attackEvents) {
-    const category = event.attack_category ?? 'Unspecified';
-    categories.set(category, (categories.get(category) ?? 0) + 1);
-  }
-
-  return (
-    <section className="rounded-sm border p-4">
-      <h2 className="font-semibold">Attack distribution</h2>
-      {selected ? (
-        <>
-          <p className="mt-1 break-all text-sm text-muted-foreground">{selected.name}</p>
-          <div className="my-4 flex h-2 overflow-hidden rounded-sm" aria-hidden="true">
-            <div className="bg-[#0078D4]" style={{ flexGrow: selected.events.length - attacks }} />
-            <div className="bg-[#A52A37]" style={{ flexGrow: attacks }} />
-          </div>
-          <dl className="grid grid-cols-2 gap-4 text-sm">
-            <div><dt>Benign</dt><dd className="font-semibold">{selected.events.length - attacks}</dd></div>
-            <div><dt>Attack</dt><dd className="font-semibold">{attacks}</dd></div>
-          </dl>
-          {categories.size > 0 && (
-            <ul aria-label="Attack categories" className="mt-3 divide-y border-t text-sm">
-              {Array.from(categories, ([category, count]) => (
-                <li key={category} className="flex justify-between gap-2 py-1.5">
-                  <span className="min-w-0 break-words">{category}</span><span>{count}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      ) : <p className="mt-2 text-sm text-muted-foreground">Select a labeled file in Dataset Replay to see its distribution.</p>}
-    </section>
-  );
-}
-
 export function DatasetReplay() {
   const { datasets, selected, select, add } = useReplayCatalog();
   const [loading, setLoading] = useState(false);

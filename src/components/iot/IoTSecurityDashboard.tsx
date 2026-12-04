@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { DatasetLabelDistribution, DatasetReplay } from "./DatasetReplay";
+import { DatasetReplay } from "./DatasetReplay";
 import { ModelEvaluation } from "./ModelEvaluation";
 import { HfsTrend } from "./HfsTrend";
 import { WorkflowHfsBreakdown } from "./WorkflowHfsBreakdown";
@@ -400,10 +400,7 @@ export function IoTSecurityDashboard({ view = "overview", canResetEvents = false
                 </section>
 
 
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-                  <HfsTrend events={data.events} />
-                  <DatasetLabelDistribution />
-                </div>
+                <HfsTrend events={data.events} />
                 <p className="text-sm text-muted-foreground">{data.disclaimer}</p>
               </>}
               {view === "hfs" && <>
