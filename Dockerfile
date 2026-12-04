@@ -17,8 +17,6 @@ COPY . .
 # Generate Prisma Client
 RUN npx prisma generate
 RUN DATABASE_URL="file:./dev.db" npm run db:push
-ARG ADMIN_EMAIL
-ARG ADMIN_PASSWORD_HASH
 RUN DATABASE_URL="file:./dev.db" npm run db:seed
 
 # Optional public credentials for an isolated demo deployment.
@@ -34,6 +32,8 @@ WORKDIR /app
 
 ENV NODE_ENV production
 
+RUN apk add --no-cache su-exec
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
@@ -45,7 +45,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma/dev.db ./prisma/dev.db
 COPY --from=builder /app/data ./data
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
-USER nextjs
+COPY --chmod=755 scripts/start-container.sh /usr/local/bin/hfme-start
+ENTRYPOINT ["/usr/local/bin/hfme-start"]
 
 EXPOSE 3000
 

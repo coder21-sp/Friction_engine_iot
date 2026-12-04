@@ -82,3 +82,65 @@ test('real sign-in opens all security routes and sign-out preserves another sess
   assert.equal(after.status, 200);
   assert((await after.json()).events.some((record: { event_id: string }) => record.event_id === event.event_id));
 });
+
+test('demo can open all seven security pages but cannot access private data or actions', async () => {
+  const demoEmail = process.env.HFME_TEST_DEMO_EMAIL;
+  const demoPassword = process.env.HFME_TEST_DEMO_PASSWORD;
+  assert(demoEmail && demoPassword, 'Set HFME_TEST_DEMO_EMAIL and HFME_TEST_DEMO_PASSWORD.');
+  assert(email && password, 'Set private test credentials.');
+
+  const demo = await request('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: demoEmail, password: demoPassword }),
+  });
+  assert.equal(demo.status, 200);
+  assert.equal((await demo.json()).user.role, 'demo');
+  const headers = { Cookie: sessionCookie(demo) };
+  assert.equal((await login(demoPassword)).status, 401);
+  const admin = await login(password);
+  assert.equal(admin.status, 200);
+  assert.equal((await admin.json()).user.role, 'admin');
+  const adminHeaders = { Cookie: sessionCookie(admin) };
+  const adminOverview = await request('/iot-security', { headers: adminHeaders });
+  assert.equal(adminOverview.status, 200);
+  assert((await adminOverview.text()).includes('>Reset events</button>'));
+  assert.equal((await request('/admin', { headers: adminHeaders })).status, 200);
+  assert.equal((await request('/api/ai/config', { headers: adminHeaders })).status, 200);
+
+  for (const { title, href } of SECURITY_VIEWS) {
+    const page = await request(href, { headers });
+    assert.equal(page.status, 200, href);
+    const html = await page.text();
+    assert(html.includes(`>${title}</h1>`), href);
+    assert(!html.includes('>Reset events</button>'), href);
+  }
+
+  for (const path of ['/admin', '/workflows', '/workflows/private-record', '/']) {
+    const response = await request(path, { headers });
+    assert.equal(response.status, 307, path);
+    assert.equal(new URL(response.headers.get('location')!, origin).pathname, '/iot-security');
+  }
+
+  const blocked = [
+    ['/api/ai/config', 'GET'], ['/api/ai/config', 'PUT'], ['/api/ai/retrain', 'POST'],
+    ['/api/ai/live', 'GET'], ['/api/ai/stream', 'GET'], ['/api/ai/status', 'GET'],
+    ['/api/ai/insights', 'POST'], ['/api/workflows', 'GET'], ['/api/workflows', 'POST'],
+    ['/api/workflows/private-record/metrics', 'GET'], ['/api/iot/events', 'POST'], ['/api/iot/reset', 'POST'],
+  ];
+  for (const [path, method] of blocked) {
+    assert.equal((await request(path, { headers, method })).status, 403, `${method} ${path}`);
+  }
+
+  const generated = await request('/api/iot/simulate', { headers, method: 'POST' });
+  assert.equal(generated.status, 200);
+  const event = await generated.json();
+  assert.equal(event.source, 'demo');
+  const demoSnapshot = await (await request('/api/iot/snapshot', { headers })).json();
+  const adminSnapshot = await (await request('/api/iot/snapshot', { headers: adminHeaders })).json();
+  assert.equal(demoSnapshot.prototype_mode, 'demo_only');
+  assert(demoSnapshot.events.some((row: { event_id: string }) => row.event_id === event.event_id));
+  assert(!adminSnapshot.events.some((row: { event_id: string }) => row.event_id === event.event_id));
+  assert(adminSnapshot.events.length > 0);
+  assert(!demoSnapshot.events.some((row: { event_id: string }) => row.event_id === adminSnapshot.events[0].event_id));
+});

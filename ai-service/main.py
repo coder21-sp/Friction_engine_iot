@@ -1,4 +1,5 @@
 import asyncio
+import hmac
 import json
 import os
 from contextlib import asynccontextmanager
@@ -49,8 +50,8 @@ app.add_middleware(
 
 
 def require_internal_key(x_hfme_ai_key: Optional[str] = Header(default=None)):
-    expected_key = os.getenv("AI_INTERNAL_API_KEY", "hfme-internal-key")
-    if x_hfme_ai_key != expected_key:
+    expected_key = os.getenv("AI_INTERNAL_API_KEY", "")
+    if not expected_key or not x_hfme_ai_key or not hmac.compare_digest(x_hfme_ai_key.encode(), expected_key.encode()):
         raise HTTPException(status_code=401, detail="Unauthorized AI access.")
 
 

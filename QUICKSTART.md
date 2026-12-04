@@ -68,9 +68,14 @@ npm run dev
 
 ### Sign in
 
-Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` in the local environment before seeding.
-For a Docker deployment, provide `ADMIN_EMAIL` and a bcrypt `ADMIN_PASSWORD_HASH` as build arguments.
-The seed creates an administrator only when explicit credentials are supplied.
+Configure `HFME_ADMIN_EMAIL`, `HFME_ADMIN_PASSWORD_HASH`, and a unique
+`AUTH_SECRET` (at least 32 characters) in the web service's runtime environment.
+An optional demo account uses distinct `HFME_DEMO_EMAIL` and `HFME_DEMO_PASSWORD_HASH`.
+Only publish demo-panel credentials through `NEXT_PUBLIC_DEMO_EMAIL` and
+`NEXT_PUBLIC_DEMO_PASSWORD`; keep private credentials out of build arguments.
+Configure matching, private `AI_INTERNAL_API_KEY` values on web and AI.
+For durable Railway SQLite storage, mount a web volume at `HFME_PERSISTENT_DB_DIR`
+and a separate AI volume containing `HFME_IOT_DB_PATH`.
 
 ---
 

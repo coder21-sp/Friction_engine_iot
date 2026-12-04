@@ -11,7 +11,8 @@ export default async function SecurityViewPage({ params }: { params: Promise<{ v
   const page = SECURITY_VIEWS.find((item) => item.id === view && item.id !== 'overview');
   if (!page) notFound();
 
-  if (!(await getServerSession())) redirect(`/iot-login?next=${encodeURIComponent(page.href)}`);
+  const session = await getServerSession();
+  if (!session) redirect(`/iot-login?next=${encodeURIComponent(page.href)}`);
 
-  return <IoTSecurityDashboard key={page.id} view={page.id} />;
+  return <IoTSecurityDashboard demoMode={session.role === 'demo'} key={page.id} view={page.id} />;
 }

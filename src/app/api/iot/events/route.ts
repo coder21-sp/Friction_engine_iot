@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
-import { requireSession } from '@/lib/session-guards';
+import { requireAdmin } from '@/lib/session-guards';
 import { recordIoTEvent } from '@/lib/iot-engine';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function POST(request: Request) {
-  const auth = await requireSession();
+  const auth = await requireAdmin();
   if (auth.response) return auth.response;
 
   const payload = await request.json();
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || 'hfme-internal-key',
+          'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || '',
         },
         body: JSON.stringify(payload),
         cache: 'no-store',

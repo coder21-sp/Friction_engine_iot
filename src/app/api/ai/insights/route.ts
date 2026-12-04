@@ -3,13 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { aiClient } from '@/lib/ai-client';
 import { findStep } from '@/lib/live-snapshot';
 import { prisma } from '@/lib/prisma';
-import { requireSession } from '@/lib/session-guards';
+import { requireAdmin } from '@/lib/session-guards';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
-  const auth = await requireSession();
+  const auth = await requireAdmin();
   if (auth.response) {
     return auth.response;
   }

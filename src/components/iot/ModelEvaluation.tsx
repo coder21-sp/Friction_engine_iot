@@ -2,9 +2,26 @@ import { useState } from 'react';
 import { useReplayCatalog } from './ReplayProvider';
 import { useLiveSnapshot } from '@/hooks/use-live-snapshot';
 
-export function ModelEvaluation() {
+function PrivateModelStatus() {
   const { data, error, isLoading } = useLiveSnapshot();
   const model = data?.admin.modelStatus;
+
+  return (
+    <>
+      {isLoading && <p role="status" className="text-sm text-muted-foreground">Loading model status…</p>}
+      {error && <p role="alert" className="text-sm text-destructive">Model status could not be refreshed.</p>}
+      {model && (
+        <dl className="grid gap-4 border bg-[#F1F3F6] p-4 text-sm sm:grid-cols-3">
+          <div><dt className="text-muted-foreground">Anomaly detector</dt><dd className="mt-1 font-semibold">{model.anomalyDetectorTrained ? 'Trained' : 'Untrained'}</dd></div>
+          <div><dt className="text-muted-foreground">Friction predictor</dt><dd className="mt-1 font-semibold">{model.frictionPredictorTrained ? 'Trained' : 'Untrained'}</dd></div>
+          <div><dt className="text-muted-foreground">Last retrained</dt><dd className="mt-1 font-semibold">{model.lastRetrainedAt ? new Date(model.lastRetrainedAt).toLocaleString() : 'Unavailable'}</dd></div>
+        </dl>
+      )}
+    </>
+  );
+}
+
+export function ModelEvaluation({ demoMode }: { demoMode: boolean }) {
   const { datasets } = useReplayCatalog();
   const [groupBy, setGroupBy] = useState<'dataset' | 'model'>('dataset');
   // Only compare rows with explicit labels and predictions attributed to a model.
@@ -25,15 +42,9 @@ export function ModelEvaluation() {
   return (
     <section className="space-y-4" aria-labelledby="model-status-title">
       <h2 id="model-status-title" className="font-semibold">Model status</h2>
-      {isLoading && <p role="status" className="text-sm text-muted-foreground">Loading model status…</p>}
-      {error && <p role="alert" className="text-sm text-destructive">Model status could not be refreshed.</p>}
-      {model && (
-        <dl className="grid gap-4 border bg-[#F1F3F6] p-4 text-sm sm:grid-cols-3">
-          <div><dt className="text-muted-foreground">Anomaly detector</dt><dd className="mt-1 font-semibold">{model.anomalyDetectorTrained ? 'Trained' : 'Untrained'}</dd></div>
-          <div><dt className="text-muted-foreground">Friction predictor</dt><dd className="mt-1 font-semibold">{model.frictionPredictorTrained ? 'Trained' : 'Untrained'}</dd></div>
-          <div><dt className="text-muted-foreground">Last retrained</dt><dd className="mt-1 font-semibold">{model.lastRetrainedAt ? new Date(model.lastRetrainedAt).toLocaleString() : 'Unavailable'}</dd></div>
-        </dl>
-      )}
+      {demoMode
+        ? <p className="text-sm text-muted-foreground">Live model status is available in the private workspace. You can compare predictions from files imported in Dataset Replay.</p>
+        : <PrivateModelStatus />}
       <div className="rounded-sm border p-4">
         <h2 className="font-semibold">Dataset evaluation</h2>
         <p className="mt-1 text-sm text-muted-foreground">Compare imported predictions that include a model ID and a matching dataset label.</p>

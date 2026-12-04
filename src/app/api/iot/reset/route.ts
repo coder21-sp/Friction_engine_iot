@@ -16,7 +16,7 @@ export async function POST() {
       const response = await fetch(`${base}/iot/reset`, {
         method: 'POST',
         headers: {
-          'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || 'hfme-internal-key',
+          'X-HFME-AI-Key': process.env.AI_INTERNAL_API_KEY || '',
         },
         cache: 'no-store',
         signal: AbortSignal.timeout(4000),

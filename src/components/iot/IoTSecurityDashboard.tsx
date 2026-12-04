@@ -157,9 +157,10 @@ function Metric({
   );
 }
 
-export function IoTSecurityDashboard({ view = "overview", canResetEvents = false }: {
+export function IoTSecurityDashboard({ view = "overview", canResetEvents = false, demoMode = false }: {
   view?: SecurityView;
   canResetEvents?: boolean;
+  demoMode?: boolean;
 }) {
   const [data, setData] = useState<Snapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -318,9 +319,9 @@ export function IoTSecurityDashboard({ view = "overview", canResetEvents = false
               <Icon size={16} aria-hidden="true" /> {name}
             </Link>
           ))}
-          <Link href="/" className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-primary md:mt-4">
+          {!demoMode && <Link href="/" className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-primary md:mt-4">
             <ArrowLeft size={16} aria-hidden="true" /> Workflow workspace
-          </Link>
+          </Link>}
         </nav>
         <main className="min-w-0 space-y-5 px-4 py-7 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
@@ -362,7 +363,7 @@ export function IoTSecurityDashboard({ view = "overview", canResetEvents = false
           </div>
           {resetNotice && <p role="status" className="text-sm text-muted-foreground">{resetNotice}</p>}
           {view === "replay" && <DatasetReplay />}
-          {view === "models" && <ModelEvaluation />}
+          {view === "models" && <ModelEvaluation demoMode={demoMode} />}
           {snapshotView && error && <p role="alert" className="border-l-2 border-destructive bg-red-50 p-3 text-sm text-destructive">{error}</p>}
           {snapshotView && loading && <p role="status" className="text-sm text-muted-foreground">Loading security data…</p>}
           {snapshotView && data && (
@@ -445,7 +446,9 @@ export function IoTSecurityDashboard({ view = "overview", canResetEvents = false
                   <h2 className="font-semibold">How to read these scores</h2>
                   <p className="mt-2 text-sm text-muted-foreground">IoT snapshots supply HFS as an event input. Combined risk uses 70% technical threat score and 30% HFS. Select an event below to inspect the returned values and reasons.</p>
                 </section>
-                <WorkflowHfsBreakdown />
+                {demoMode
+                  ? <p className="text-sm text-muted-foreground">Workflow score contributions are available in the private workspace.</p>
+                  : <WorkflowHfsBreakdown />}
               </>}
               {(view === "live" || view === "threats" || view === "hfs") && (
                 <section className="grid gap-6 2xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">

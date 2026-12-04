@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/session-guards';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { calculateFrictionScore } from '@/lib/utils';
@@ -6,6 +7,9 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
+
   try {
     const { id: workflowId } = await params;
 

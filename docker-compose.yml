@@ -19,7 +19,7 @@ services:
     container_name: hfme-ai-service
     environment:
       - REDIS_URL=redis://redis:6379
-      - AI_INTERNAL_API_KEY=${AI_INTERNAL_API_KEY:-hfme-internal-key}
+      - AI_INTERNAL_API_KEY=${AI_INTERNAL_API_KEY:?Set AI_INTERNAL_API_KEY}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
     ports:
@@ -42,8 +42,12 @@ services:
       - DATABASE_URL=file:./dev.db
       - REDIS_URL=redis://redis:6379
       - AI_SERVICE_URL=http://ai-service:8000
-      - AI_INTERNAL_API_KEY=${AI_INTERNAL_API_KEY:-hfme-internal-key}
-      - AUTH_SECRET=${AUTH_SECRET:-hfme-local-auth-secret}
+      - AI_INTERNAL_API_KEY=${AI_INTERNAL_API_KEY:?Set AI_INTERNAL_API_KEY}
+      - AUTH_SECRET=${AUTH_SECRET:?Set AUTH_SECRET}
+      - HFME_ADMIN_EMAIL=${HFME_ADMIN_EMAIL:-}
+      - HFME_ADMIN_PASSWORD_HASH=${HFME_ADMIN_PASSWORD_HASH:-}
+      - HFME_DEMO_EMAIL=${HFME_DEMO_EMAIL:-}
+      - HFME_DEMO_PASSWORD_HASH=${HFME_DEMO_PASSWORD_HASH:-}
       - NEXT_PUBLIC_APP_URL=http://localhost:3000
     ports:
       - "3000:3000"

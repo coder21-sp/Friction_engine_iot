@@ -1,27 +1,18 @@
-import bcrypt from 'bcryptjs';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { buildSession, getSessionCookieOptions, signSession } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
+import { authenticateAccount } from '@/lib/accounts';
 
 export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json();
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: String(email).toLowerCase().trim() },
-    });
-
+    const user = await authenticateAccount(email.trim().toLowerCase(), password);
     if (!user) {
-      return NextResponse.json({ error: 'Invalid credentials.' }, { status: 401 });
-    }
-
-    const isValid = await bcrypt.compare(password, user.passwordHash);
-    if (!isValid) {
       return NextResponse.json({ error: 'Invalid credentials.' }, { status: 401 });
     }
 
@@ -45,7 +36,7 @@ export async function POST(request: NextRequest) {
           role: user.role,
         })
       ),
-      getSessionCookieOptions()
+      getSessionCookieOptions(request.headers.get('x-forwarded-proto') === 'https' || request.nextUrl.protocol === 'https:')
     );
 
     return response;

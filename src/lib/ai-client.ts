@@ -9,7 +9,7 @@ import type {
 } from '@/lib/live-types';
 
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
-const AI_INTERNAL_API_KEY = process.env.AI_INTERNAL_API_KEY || 'hfme-internal-key';
+const AI_INTERNAL_API_KEY = process.env.AI_INTERNAL_API_KEY || '';
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT';

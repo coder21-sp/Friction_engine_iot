@@ -13,6 +13,7 @@ This module implements:
 """
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import random
 import sqlite3
@@ -28,10 +29,17 @@ DEVICES = [
 
 # Database: SQLite storage in prisma/dev.db (or data/iot_events.db)
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "prisma" / "dev.db"
-if not DB_PATH.parent.exists():
-    DB_PATH = BASE_DIR / "data" / "iot_events.db"
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+configured_db_path = os.getenv("HFME_IOT_DB_PATH")
+if configured_db_path:
+    DB_PATH = Path(configured_db_path)
+    mount = os.getenv("RAILWAY_VOLUME_MOUNT_PATH")
+    if os.getenv("RAILWAY_ENVIRONMENT_ID") and (not mount or DB_PATH.parent != Path(mount)):
+        raise RuntimeError("The configured IoT SQLite path needs its Railway volume.")
+else:
+    DB_PATH = BASE_DIR / "prisma" / "dev.db"
+    if not DB_PATH.parent.exists():
+        DB_PATH = BASE_DIR / "data" / "iot_events.db"
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 def _init_sqlite():

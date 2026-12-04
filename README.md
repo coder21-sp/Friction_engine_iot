@@ -76,8 +76,8 @@ Important values:
 
 - `DATABASE_URL="file:./dev.db"`
 - `AI_SERVICE_URL="http://localhost:8000"`
-- `AI_INTERNAL_API_KEY="hfme-internal-key"`
-- `AUTH_SECRET="hfme-local-auth-secret"`
+- Set the same unique `AI_INTERNAL_API_KEY` in the web and AI services.
+- Set a unique `AUTH_SECRET` of at least 32 characters.
 
 ### Setup
 
@@ -123,14 +123,19 @@ The web image seeds the SQLite demo database during build so the app comes up wi
 Compose env defaults:
 
 - `DATABASE_URL=file:./dev.db`
-- `AI_INTERNAL_API_KEY=hfme-internal-key`
-- `AUTH_SECRET=hfme-local-auth-secret`
+- Set the same `AI_INTERNAL_API_KEY` on both services.
+- Set a unique `AUTH_SECRET` on the web service.
 
 ## Sign in
 
-Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` in the local environment before seeding.
-For a Docker deployment, provide `ADMIN_EMAIL` and a bcrypt `ADMIN_PASSWORD_HASH` as build arguments.
-The seed creates an administrator only when explicit credentials are supplied.
+Configure `HFME_ADMIN_EMAIL`, `HFME_ADMIN_PASSWORD_HASH`, and a unique
+`AUTH_SECRET` (at least 32 characters) in the web service's runtime environment.
+An optional demo account uses distinct `HFME_DEMO_EMAIL` and `HFME_DEMO_PASSWORD_HASH`.
+Only publish demo-panel credentials through `NEXT_PUBLIC_DEMO_EMAIL` and
+`NEXT_PUBLIC_DEMO_PASSWORD`; keep private credentials out of build arguments.
+Configure matching, private `AI_INTERNAL_API_KEY` values on web and AI.
+For durable Railway SQLite storage, mount a web volume at `HFME_PERSISTENT_DB_DIR`
+and a separate AI volume containing `HFME_IOT_DB_PATH`.
 
 ## Key Routes
 
@@ -235,6 +240,6 @@ On the web service, reference `AI_SERVICE_URL` as `https://${{hfme-ai-service.RA
 ## Regression tests
 
 Run `npm test` for replay import and scoring. Run `npm run test:preview` against a running isolated instance
-with `HFME_TEST_URL` (defaults to localhost), `HFME_TEST_EMAIL`, and `HFME_TEST_PASSWORD`.
+with `HFME_TEST_URL` (defaults to localhost), `HFME_TEST_EMAIL`, `HFME_TEST_PASSWORD`, `HFME_TEST_DEMO_EMAIL`, and `HFME_TEST_DEMO_PASSWORD`.
 The integration suite signs in, visits each security page, and adds one normal test event to verify
 that sign-out preserves shared records.
