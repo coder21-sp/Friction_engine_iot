@@ -16,7 +16,9 @@
     "ai:dev": "cd ai-service && python -m uvicorn main:app --reload --port 8000",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
-    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed"
+    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed",
+    "test": "tsx --test tests/replay.test.ts",
+    "test:preview": "tsx --test tests/preview.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",

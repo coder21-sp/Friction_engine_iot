@@ -36,10 +36,10 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-white text-foreground">
-      <header className="sticky top-0 z-50 flex min-h-14 flex-wrap items-center justify-between gap-3 bg-[#24364B] px-4 py-2 text-white sm:px-6">
+      <header className="sticky top-0 z-50 flex min-h-14 flex-wrap items-center justify-between gap-3 border-b bg-white px-4 py-2 text-[#24364B] sm:px-6">
         <Link href="/" className="flex items-center gap-3 font-semibold">
-          <Shield size={22} aria-hidden="true" />
-          HFME <span className="hidden border-l border-white/30 pl-3 text-sm font-normal text-blue-100 sm:inline">Security workspace</span>
+          <Shield size={22} className="text-primary" aria-hidden="true" />
+          HFME <span className="hidden border-l border-border pl-3 text-sm font-normal text-muted-foreground sm:inline">Security workspace</span>
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           {connectionStatus && (
@@ -48,7 +48,7 @@ export function AppShell({
             </div>
           )}
           <button type="button" disabled={isPending} onClick={signOut}
-            className="flex items-center gap-2 rounded px-3 py-2 text-sm hover:bg-white/10 disabled:opacity-60">
+            className="flex items-center gap-2 rounded px-3 py-2 text-sm hover:bg-secondary disabled:opacity-60">
             <LogOut size={16} aria-hidden="true" /> Sign out
           </button>
         </div>

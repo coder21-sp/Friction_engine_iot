@@ -4,6 +4,7 @@ export type ReplayEvent = {
   device_id: string;
   event_type: string;
   label: 'benign' | 'attack';
+  attack_category?: string;
   human_friction_score: number;
   technical_threat_score?: number;
   combined_risk_score?: number;
@@ -27,6 +28,8 @@ function isReplayEvent(value: unknown): value is ReplayEvent {
     (event.label === 'benign' || event.label === 'attack') &&
     typeof event.human_friction_score === 'number' &&
     event.human_friction_score >= 0 && event.human_friction_score <= 100 &&
+    (event.attack_category === undefined || (event.label === 'attack' &&
+      typeof event.attack_category === 'string' && event.attack_category.trim().length > 0)) &&
     optionalScore(event.technical_threat_score) && optionalScore(event.combined_risk_score) &&
     (event.ml_prediction === undefined || event.ml_prediction === 'benign' || event.ml_prediction === 'attack') &&
     (event.model_id === undefined || (typeof event.model_id === 'string' && event.model_id.trim().length > 0))
@@ -46,7 +49,19 @@ export function parseReplayDataset(input: string): ReplayEvent[] {
     }
     if (eventIds.has(row.event_id)) throw new Error(`Duplicate event ID in row ${index + 1}.`);
     eventIds.add(row.event_id);
-    return row;
+
+    if (row.combined_risk_score !== undefined) {
+      if (row.technical_threat_score === undefined) {
+        throw new Error(`Row ${index + 1} needs technical_threat_score to validate combined_risk_score.`);
+      }
+      const expected = 0.70 * row.technical_threat_score + 0.30 * row.human_friction_score;
+      // Both engines report two decimal places, with different tie rounding.
+      if (Math.abs(row.combined_risk_score - expected) > 0.005 + 1e-12) {
+        throw new Error(`Row ${index + 1} combined_risk_score must be 70% technical threat + 30% HFS (approximately ${expected.toFixed(2)}).`);
+      }
+    }
+
+    return { ...row, attack_category: row.attack_category?.trim() };
   });
 
   return events.sort((left, right) => Date.parse(left.timestamp) - Date.parse(right.timestamp));

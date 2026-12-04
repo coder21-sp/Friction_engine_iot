@@ -47,11 +47,11 @@ export function SignIn({ security = false }: { security?: boolean }) {
 
   return (
     <>
-      <header className="bg-[#24364B] text-white">
+      <header className="border-b bg-white text-[#24364B]">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-5 sm:px-8">
-          <Shield size={20} aria-hidden="true" />
+          <Shield size={20} className="text-primary" aria-hidden="true" />
           <span className="font-semibold">HFME</span>
-          <span className="border-l border-white/30 pl-3 text-sm text-slate-100">Human Friction Mapping Engine</span>
+          <span className="border-l border-border pl-3 text-sm text-muted-foreground">Human Friction Mapping Engine</span>
         </div>
       </header>
       <main className="min-h-[calc(100svh-3.5rem)] bg-[#F1F3F6] px-4 py-8 sm:px-8 sm:py-16">

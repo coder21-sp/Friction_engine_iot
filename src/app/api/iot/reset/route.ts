@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { resetIoTEvents } from '@/lib/iot-engine';
+import { requireAdmin } from '@/lib/session-guards';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function POST() {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
+
   const rawBase = process.env.AI_SERVICE_URL;
   if (rawBase) {
     const base = rawBase.replace(/\/+$/, '');

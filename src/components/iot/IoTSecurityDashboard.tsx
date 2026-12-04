@@ -169,11 +169,6 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
 
   async function handleSignOut() {
-    try {
-      await fetch('/api/iot/reset', { method: 'POST' });
-    } catch {
-      // Ignore network errors on signout
-    }
     await fetch('/api/auth/logout', { method: 'POST' });
     window.location.href = '/iot-login';
   }
@@ -274,13 +269,13 @@ export function IoTSecurityDashboard({ view = "overview" }: { view?: SecurityVie
 
   return (
     <div className="min-h-screen bg-white text-foreground">
-      <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 bg-[#24364B] px-5 py-2 text-white">
+      <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b bg-white px-5 py-2 text-[#24364B]">
         <Link href="/iot-security" className="flex items-center gap-3 font-semibold">
-          <Shield size={21} aria-hidden="true" /> HFME
-          <span className="border-l border-white/30 pl-3 text-sm font-normal">Security workspace</span>
+          <Shield size={21} className="text-primary" aria-hidden="true" /> HFME
+          <span className="border-l border-border pl-3 text-sm font-normal">Security workspace</span>
         </Link>
         <button type="button" onClick={() => void handleSignOut()}
-          className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm hover:bg-white/10">
+          className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm hover:bg-secondary">
           <LogOut size={16} aria-hidden="true" /> Sign out
         </button>
       </header>

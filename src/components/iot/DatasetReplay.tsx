@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 
 import { parseReplayDataset, type ReplayEvent } from '@/lib/replay-dataset';
+import { SYNTHETIC_REPLAY_DATASET } from '@/lib/replay-sample';
 import { useReplayCatalog } from './ReplayProvider';
 
 const control = 'inline-flex items-center gap-2 rounded-sm border px-3 py-2 text-sm hover:bg-secondary disabled:opacity-50';
@@ -12,7 +13,13 @@ const PAGE_SIZE = 25;
 
 export function DatasetLabelDistribution() {
   const { selected } = useReplayCatalog();
-  const attacks = selected?.events.filter((event) => event.label === 'attack').length ?? 0;
+  const attackEvents = selected?.events.filter((event) => event.label === 'attack') ?? [];
+  const attacks = attackEvents.length;
+  const categories = new Map<string, number>();
+  for (const event of attackEvents) {
+    const category = event.attack_category ?? 'Unspecified';
+    categories.set(category, (categories.get(category) ?? 0) + 1);
+  }
 
   return (
     <section className="rounded-sm border p-4">
@@ -28,6 +35,15 @@ export function DatasetLabelDistribution() {
             <div><dt>Benign</dt><dd className="font-semibold">{selected.events.length - attacks}</dd></div>
             <div><dt>Attack</dt><dd className="font-semibold">{attacks}</dd></div>
           </dl>
+          {categories.size > 0 && (
+            <ul aria-label="Attack categories" className="mt-3 divide-y border-t text-sm">
+              {Array.from(categories, ([category, count]) => (
+                <li key={category} className="flex justify-between gap-2 py-1.5">
+                  <span className="min-w-0 break-words">{category}</span><span>{count}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </>
       ) : <p className="mt-2 text-sm text-muted-foreground">Select a labeled file in Dataset Replay to see its distribution.</p>}
     </section>
@@ -57,6 +73,19 @@ export function DatasetReplay() {
   return (
     <div className="space-y-4">
       <section className="rounded-sm border p-4">
+        {!selected && (
+          <div className="mb-4 border-b pb-4">
+            <h2 className="font-semibold">Choose a dataset to replay</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Upload scored JSON or load the synthetic sample. Set the speed and event limit, then select Start to see the rows in timestamp order.
+            </p>
+            <button type="button" className={`${control} mt-3 text-primary`} disabled={loading} onClick={() => {
+              setError('');
+              add(SYNTHETIC_REPLAY_DATASET);
+            }}>Load synthetic sample</button>
+            <p className="mt-1 text-xs text-muted-foreground">The sample contains three fictional events and no ML predictions.</p>
+          </div>
+        )}
         <div className="flex flex-wrap gap-4">
           <label className="text-sm font-medium">
             Upload scored JSON
@@ -82,7 +111,9 @@ export function DatasetReplay() {
           <p className="mt-2 break-words">
             Upload an array with event_id, timestamp, device_id, event_type, label (benign or attack), and
             human_friction_score (0–100). Optional fields are technical_threat_score, combined_risk_score,
-            ml_prediction (benign or attack), and model_id. Files stay in this browser tab.
+            ml_prediction (benign or attack), model_id, and attack_category for attack rows.
+            When combined_risk_score is supplied, include technical_threat_score so the importer can verify
+            the 70% threat / 30% HFS calculation. Files stay in this browser tab.
           </p>
         </details>
         {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
@@ -147,7 +178,7 @@ function Playback({ events, disabled }: { events: ReplayEvent[]; disabled: boole
       <div className="overflow-x-auto">
         <table className="w-full min-w-[850px] text-left text-sm">
           <thead className="bg-secondary"><tr>
-            {['Time', 'Event / device', 'Dataset label', 'ML prediction', 'HFS', 'Technical threat', 'Combined risk'].map((label) =>
+            {['Time', 'Event / device', 'Dataset label', 'Attack category', 'ML prediction', 'HFS', 'Technical threat', 'Combined risk'].map((label) =>
               <th scope="col" className="px-3 py-2" key={label}>{label}</th>)}
           </tr></thead>
           <tbody className="divide-y">
@@ -156,6 +187,7 @@ function Playback({ events, disabled }: { events: ReplayEvent[]; disabled: boole
                 <td className="px-3 py-2">{new Date(event.timestamp).toLocaleString()}</td>
                 <td className="px-3 py-2">{event.event_type}<br /><span className="text-xs text-muted-foreground">{event.device_id} · {event.event_id}</span></td>
                 <td className="px-3 py-2 capitalize">{event.label}</td>
+                <td className="px-3 py-2 break-words">{event.attack_category ?? "—"}</td>
                 <td className="px-3 py-2 capitalize">{event.ml_prediction ?? '—'}{event.model_id && <span className="block text-xs normal-case text-muted-foreground">{event.model_id}</span>}</td>
                 <td className="px-3 py-2 tabular-nums">{event.human_friction_score}</td>
                 <td className="px-3 py-2 tabular-nums">{event.technical_threat_score ?? '—'}</td>

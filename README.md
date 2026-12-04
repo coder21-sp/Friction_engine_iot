@@ -231,3 +231,10 @@ This repository contains two services. Keep their root directory at the reposito
 A shared root `railway.json` previously forced both services to use the web Dockerfile. It has been removed so the per-service settings take effect. The AI health endpoint must identify the Python service; a generic web health response does not verify the AI API.
 
 On the web service, reference `AI_SERVICE_URL` as `https://${{hfme-ai-service.RAILWAY_PUBLIC_DOMAIN}}` and `AI_INTERNAL_API_KEY` as `${{hfme-ai-service.AI_INTERNAL_API_KEY}}` (adjust the service name if renamed). Keep the existing API key on the AI service. After deployment, verify that authenticated web requests to `/api/ai/live` return JSON snapshots and `/api/ai/stream` return snapshot events.
+
+## Regression tests
+
+Run `npm test` for replay import and scoring. Run `npm run test:preview` against a running isolated instance
+with `HFME_TEST_URL` (defaults to localhost), `HFME_TEST_EMAIL`, and `HFME_TEST_PASSWORD`.
+The integration suite signs in, visits each security page, and adds one normal test event to verify
+that sign-out preserves shared records.
