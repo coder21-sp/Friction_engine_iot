@@ -1,0 +1,21 @@
+test_combined (test_advanced.TestHFME.test_combined) ... ok
+test_full (test_advanced.TestHFME.test_full) ... ok
+test_invalid (test_advanced.TestHFME.test_invalid) ... ok
+test_missing (test_advanced.TestHFME.test_missing) ... ok
+test_missing_numeric (test_advanced.TestHFME.test_missing_numeric) ... ok
+test_models (test_advanced.TestHFME.test_models) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+ok
+test_unknown_category (test_advanced.TestHFME.test_unknown_category) ... ok
+test_validation (test_advanced.TestHFME.test_validation) ... ok
+test_weights (test_advanced.TestHFME.test_weights) ... ok
+test_zero (test_advanced.TestHFME.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.332s
+
+OK
